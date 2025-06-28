@@ -6,51 +6,55 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "main_page")
 @Getter
 @Setter
+@ToString
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-@Table(name="mainpage")
 public class MainPage extends BaseEntity{
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // id 자동생성 Mainpage버전 확인용
     private Long id;
 
-    // 히어로 섹션
-    @Column(length = 500)
+    // 메인 히어로 섹션
+    @Column(columnDefinition = "TEXT")
     private String hero_title;          // "아이들의 독서 습관 형성을 위한 최고의 파트너"
-
-    @Lob
-    private String hero_subtitle;       // "꾸무즈는 혁신적인 교육 기술을 통해..."
-
-    private String hero_image_url;
-    private String hero_button_text;
-    private String hero_button_link;
+    @Column(columnDefinition = "TEXT")
+    private String hero_subtitle;       // "꾸무즈는..."
+    @Column
+    private String hero_image_url;  // 이미지 url
 
     // 비전 & 미션
-    @Column(length = 200)
+    @Column(columnDefinition = "TEXT")
     private String vision_title;
-
-    @Lob
-    private String vision_description;
-
-    @Column(length = 200)
+    @Column(columnDefinition = "TEXT")
+    private String vision_content;
+    @Column(columnDefinition = "TEXT")
     private String mission_title;
+    @Column(columnDefinition = "TEXT")
+    private String mission_content;
 
-    @Lob
-    private String mission_description;
+    // 주요 성과 섹션
+    @Column
+    private String achievement_1_number; // "10,000+"
+    @Column
+    private String achievement_2_number;
+    @Column
+    private String achievement_3_number;
+    @Column
+    private String achievement_4_number;
 
-    // 주요 성과 (통계)
-    private String users_count;         // "25K+"
-    private String users_label;         // "누적 사용자"
-    private String partners_count;      // "500+"
-    private String partners_label;      // "제휴 기관"
-    private String reading_time_count;  // "1M+"
-    private String reading_time_label;  // "독서 시간"
+    // 파트너 섹션
+    @Column(columnDefinition = "TEXT")
+    private String partner_title;       // "파트너를 찾고 있습니다"
+    @Column(columnDefinition = "TEXT")
+    private String partner_content;
+    @Column
+    private String investment_proposal_file_url; // 투자제안서 다운로드 파일
 
+    // 이 버전 메인 페이지 활성화 여부
     @Column(columnDefinition = "BOOLEAN DEFAULT true") // 메인 페이지 보이는거/안보이는거 확인용 Flag Default값 True
     private Boolean is_active;
 }
