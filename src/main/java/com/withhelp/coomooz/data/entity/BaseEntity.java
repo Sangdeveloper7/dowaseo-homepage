@@ -55,5 +55,9 @@ public class BaseEntity {
     private LocalDateTime createdAt;
     @Column
     private LocalDateTime updatedAt;
+
+    // 이 버전 메인 페이지 활성화 여부
+    @Column(columnDefinition = "BOOLEAN DEFAULT true") // 메인 페이지 보이는거/안보이는거 확인용 Flag Default값 True
+    private Boolean is_active;
 }
 
