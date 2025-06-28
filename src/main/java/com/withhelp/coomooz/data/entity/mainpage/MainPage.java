@@ -1,9 +1,8 @@
-package com.withhelp.coomooz.data.entity;
+package com.withhelp.coomooz.data.entity.mainpage;
 
+import com.withhelp.coomooz.data.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "main_page")
@@ -12,11 +11,11 @@ import java.time.LocalDateTime;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class MainPage extends BaseEntity{
+public class MainPage extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // id 자동생성 Mainpage버전 확인용
-    private Long id;
+    private Long uid;
 
     // 메인 히어로 섹션
     @Column(columnDefinition = "TEXT")
@@ -53,8 +52,4 @@ public class MainPage extends BaseEntity{
     private String partner_content;
     @Column
     private String investment_proposal_file_url; // 투자제안서 다운로드 파일
-
-    // 이 버전 메인 페이지 활성화 여부
-    @Column(columnDefinition = "BOOLEAN DEFAULT true") // 메인 페이지 보이는거/안보이는거 확인용 Flag Default값 True
-    private Boolean is_active;
 }
