@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @EntityListeners(AuditingEntityListener.class) // 엔티티를 DB에 적용하기 전후로 콜백요청 가능하게처리
 public class BaseEntity {
 
-    // 회사 정보 관련
+    // 기본 정보
     @Column
     private String company_name;        // "꾸무즈(COOMOOZ)"
     @Column
@@ -34,6 +34,14 @@ public class BaseEntity {
     @Column
     private String customer_service;   // "1588-2024"
 
+    // SNS 링크 추가
+    @Column
+    private String facebook_url;      // 페이스북 링크
+    @Column
+    private String twitter_url;       // 트위터 링크
+    @Column
+    private String instagram_url;     // 인스타그램 링크
+
     // 메타 정보
     @Column
     private String meta_title;
@@ -42,6 +50,7 @@ public class BaseEntity {
     @Column
     private String copyright;         // "© 2024 꾸무즈(COOMOOZ). All rights reserved."
 
+    // 시간 자동저장
     @Column
     private LocalDateTime createdAt;
     @Column
