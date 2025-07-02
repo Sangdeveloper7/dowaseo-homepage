@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 
 import java.time.LocalDate;
 
-public class OrganizationEntity extends BaseEntity {
+public class OrganizationReviewEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
