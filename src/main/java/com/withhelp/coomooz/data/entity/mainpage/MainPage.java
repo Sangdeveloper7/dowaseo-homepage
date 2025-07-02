@@ -25,8 +25,7 @@ public class MainPage extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String hero_subtitle;       // "꾸무즈는..."
 
-    @Column
-    private Boolean is_active = true;
+
 //    // 비전 & 미션 섹션 2
 //    @Column(columnDefinition = "TEXT")
 //    private String section2_title; // 우리의 비전 & 미션
