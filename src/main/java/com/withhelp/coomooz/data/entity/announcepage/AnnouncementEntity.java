@@ -4,6 +4,8 @@ import com.withhelp.coomooz.data.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "announcements")
 @Getter
@@ -22,13 +24,9 @@ public class AnnouncementEntity extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String announcement_content; // 공지사항 내용
     @Column
-    private String announcement_image_url; // 첨부 이미지
+    private LocalDate announcement_date;  // 날짜
     @Column
-    private String attachment_file_url;  // 첨부 파일
+    private Integer view_count; // 조회 수
     @Column
-    private Boolean is_pinned = false;   // 상단 고정 여부
-    @Column
-    private Boolean is_active = true;    // 활성화 여부
-    @Column
-    private Integer view_count = 0;      // 조회수
+    private String announcement_tags;  // 태그 종류
 }

@@ -22,6 +22,5 @@ public class PartnerEntity extends BaseEntity {
     @Column
     private String partner_location; // 주소
 
-    @Column
-    private Boolean is_active = true;
+
 }

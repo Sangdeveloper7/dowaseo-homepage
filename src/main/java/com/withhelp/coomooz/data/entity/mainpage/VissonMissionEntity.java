@@ -23,8 +23,8 @@ public class VissonMissionEntity extends BaseEntity {
     private String vision_title;
     @Column(columnDefinition = "TEXT")
     private String vision_content;
-    @Column(columnDefinition = "TEXT")
-    private String vision_emoji;
+//    @Column(columnDefinition = "TEXT")
+//    private String vision_emoji;
     @Column(columnDefinition = "TEXT")
     private String vision_content1;
     @Column(columnDefinition = "TEXT")
@@ -37,8 +37,8 @@ public class VissonMissionEntity extends BaseEntity {
     private String mission_title;
     @Column(columnDefinition = "TEXT")
     private String mission_content;
-    @Column(columnDefinition = "TEXT")
-    private String mission_emoji;
+//    @Column(columnDefinition = "TEXT")
+//    private String mission_emoji;
     @Column(columnDefinition = "TEXT")
     private String mission_content1;
     @Column(columnDefinition = "TEXT")
@@ -46,6 +46,4 @@ public class VissonMissionEntity extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String mission_content3;
 
-    @Column
-    private Boolean is_active = true;
 }

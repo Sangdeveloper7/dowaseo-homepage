@@ -26,7 +26,5 @@ public class AchievementsEntity extends BaseEntity {
     @Column
     private String achievement_4_number; // 독서시간
 
-    @Column
-    private Boolean is_active = true;
 }
 

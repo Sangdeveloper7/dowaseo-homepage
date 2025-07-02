@@ -1,31 +1,25 @@
 package com.withhelp.coomooz.data.entity.introducepage;
 
-
 import com.withhelp.coomooz.data.entity.BaseEntity;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-@Entity
-@Table(name = "company_history")
-@Getter
-@Setter
-@ToString
-@NoArgsConstructor
-@AllArgsConstructor
 public class CompanyHistoryEntity extends BaseEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     @Column
-    private String history_year;        // "2024"
+    private String year; // 2024년
     @Column
-    private String history_month;       // "03" (선택사항)
-    @Column(columnDefinition = "TEXT")
-    private String history_content;     // 연혁 내용
+    private String contnet; // 독서 챌린지 플랫폼 정식 출시
     @Column
-    private String history_image_url;   // 관련 이미지 (선택사항)
+    private String changed; // 교육부 인증 획득
     @Column
-    private Integer display_order;      // 표시 순서 (최신순/과거순) 0 : 과거순 / 1 : 최신순
+    private String accomplished; // 달성 항목
+
+    @Column
+    private String time; // 현재, 확장 성장 등등 어느 부분인지
 }

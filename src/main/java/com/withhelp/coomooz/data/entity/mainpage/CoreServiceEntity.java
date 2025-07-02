@@ -62,6 +62,4 @@ public class CoreServiceEntity extends BaseEntity { // 메인 페이지 핵심 �
     @Column
     private String service_3_check_content3; // 실시간 진도 관리
 
-    @Column
-    private Boolean is_active = true;
 }
