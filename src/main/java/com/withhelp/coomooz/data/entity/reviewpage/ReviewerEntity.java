@@ -4,6 +4,8 @@ import com.withhelp.coomooz.data.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "reviews")
 @Getter
@@ -11,28 +13,32 @@ import lombok.*;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class ReviewEntity extends BaseEntity {
+public class ReviewerEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column
+    private String satisfied_score; // 만족도
+    @Column
+    private String review_count; // 후기 개수
+    @Column
+    private String avg_score; // 평균 평점
+
+
+    // kakao
+    @Column
     private String reviewer_name;       // 후기 작성자명
     @Column
-    private String reviewer_position;   // 직책/소속
-    @Column
-    private String reviewer_image_url;  // 프로필 이미지
+    private String reviewer_baby_age;   // 7세 자녀 부모
     @Column(columnDefinition = "TEXT")
     private String review_content;      // 후기 내용
     @Column
     private Integer rating;             // 별점 (1-5)
     @Column
-    private String service_category;    // 서비스 분류
-    @Column
-    private Boolean is_featured = false; // 추천 후기 여부
-    @Column
-    private Boolean is_active = true;   // 활성화 여부
-    @Column
-    private Integer display_order;      // 표시 순서
+    private LocalDate datetime;      // 날짜
+
+
+
 }
