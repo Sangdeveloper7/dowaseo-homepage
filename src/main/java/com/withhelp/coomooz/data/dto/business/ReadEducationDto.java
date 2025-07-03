@@ -8,7 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 @ToString
 public class ReadEducationDto {
-    Long id; // 고유 ID
+    Long uid; // 고유 uid
     String titile; // 독서 교육 사업
     String contnet; // AI 기반 맞춤형 독서 솔루션
     String small_title1; // 연령별 맞춤 콘텐츠 1
@@ -22,8 +22,8 @@ public class ReadEducationDto {
     String study_end_percent; // 학습 완료율
     String satisfied_score; // 만족도 점수
 
-    public ReadEducationDto(Long id, String titile, String contnet, String small_title1, String small_contnet1, String small_title2, String small_contnet2, String study_end_percent, String satisfied_score, String enroll_count, String small_contnet3, String content_count, String small_title3) {
-        this.id = id;
+    public ReadEducationDto(Long uid, String titile, String contnet, String small_title1, String small_contnet1, String small_title2, String small_contnet2, String study_end_percent, String satisfied_score, String enroll_count, String small_contnet3, String content_count, String small_title3) {
+        this.uid = uid;
         this.titile = titile;
         this.contnet = contnet;
         this.small_title1 = small_title1;
