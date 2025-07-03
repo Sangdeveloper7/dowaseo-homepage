@@ -9,15 +9,15 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @ToString
 public class AnnouncementDto {
-    Long id; // 고유 ID
+    Long uid; // 고유 ID
     String announcement_title; // 공지사항 제목
     String announcement_content; // 공지사항 내용
     LocalDate announcement_date; // 날짜
     Integer view_count; // 조회 수
     String announcement_tags; // 태그
 
-    public AnnouncementDto(Long id, String announcement_title, String announcement_content, LocalDate announcement_date, Integer view_count, String announcement_tags) {
-        this.id = id;
+    public AnnouncementDto(Long uid, String announcement_title, String announcement_content, LocalDate announcement_date, Integer view_count, String announcement_tags) {
+        this.uid = uid;
         this.announcement_title = announcement_title;
         this.announcement_content = announcement_content;
         this.announcement_date = announcement_date;

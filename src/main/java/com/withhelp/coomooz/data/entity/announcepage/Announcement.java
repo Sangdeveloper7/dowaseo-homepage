@@ -13,11 +13,11 @@ import java.time.LocalDate;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class AnnouncementEntity extends BaseEntity {
+public class Announcement extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     @Column
     private String announcement_title;   // 공지사항 제목

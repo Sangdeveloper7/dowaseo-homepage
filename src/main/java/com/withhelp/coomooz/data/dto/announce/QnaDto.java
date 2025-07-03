@@ -9,13 +9,13 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @ToString
 public class QnaDto {
-    Long id; // 고유 ID
+    Long uid; // 고유 uid
     String qna_title; // Q&A 제목
     String qna_answer; // Q&A 답변
     Integer qna_count; // 조회 수
 
-    public QnaDto(Long id, String qna_title, String qna_answer, Integer qna_count, LocalDate qna_date) {
-        this.id = id;
+    public QnaDto(Long uid, String qna_title, String qna_answer, Integer qna_count, LocalDate qna_date) {
+        this.uid = uid;
         this.qna_title = qna_title;
         this.qna_answer = qna_answer;
         this.qna_count = qna_count;

@@ -8,11 +8,11 @@ import jakarta.persistence.Id;
 
 import java.time.LocalDate;
 
-public class QnaEntity extends BaseEntity {
+public class Qna extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     // Q&A
     @Column

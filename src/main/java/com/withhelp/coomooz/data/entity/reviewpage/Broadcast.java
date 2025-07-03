@@ -8,11 +8,11 @@ import jakarta.persistence.Id;
 
 import java.time.LocalDate;
 
-public class BroadcastEntity extends BaseEntity {
+public class Broadcast extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     // 언론 보도 자료
     @Column
