@@ -13,11 +13,11 @@ import java.time.LocalDate;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class ReviewerEntity extends BaseEntity {
+public class Reviewer extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     @Column
     private String satisfied_score; // 만족도

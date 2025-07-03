@@ -8,11 +8,11 @@ import jakarta.persistence.Id;
 
 import java.time.LocalDate;
 
-public class OrganizationReviewEntity extends BaseEntity {
+public class OrganizationReview extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     // 기관 학교 도입 사례
     @Column

@@ -3,7 +3,7 @@ package com.withhelp.coomooz.data.dto.review;
 import java.time.LocalDate;
 
 public class ReviewerDto {
-    Long id; // 고유 ID
+    Long uid; // 고유 uid
     String satisfied_score; // 만족도
     String review_count; // 후기 개수
     String avg_score; // 평균 평점
@@ -13,8 +13,8 @@ public class ReviewerDto {
     Integer rating; // 별점 (1-5)
     LocalDate datetime; // 날짜
 
-    public ReviewerDto(Long id, String satisfied_score, String review_count, String avg_score, String reviewer_name, String reviewer_baby_age, String review_content, Integer rating, LocalDate datetime) {
-        this.id = id;
+    public ReviewerDto(Long uid, String satisfied_score, String review_count, String avg_score, String reviewer_name, String reviewer_baby_age, String review_content, Integer rating, LocalDate datetime) {
+        this.uid = uid;
         this.satisfied_score = satisfied_score;
         this.review_count = review_count;
         this.avg_score = avg_score;
