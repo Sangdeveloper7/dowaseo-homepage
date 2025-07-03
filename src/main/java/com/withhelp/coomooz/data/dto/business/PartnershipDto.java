@@ -9,7 +9,7 @@ import lombok.*;
 @ToString
 
 public class PartnershipDto {
-    Long id; // 고유 ID
+    Long uid; // 고유 uid
     String titile; // 기술 개발 사업
     String small_title1; // 교육기관 협력
     String small_contnet1; // 협력 설명 1
@@ -27,8 +27,8 @@ public class PartnershipDto {
     String small_sub3_content2; // 세부 내용 2
     String small_sub3_content3; // 세부 내용 3
 
-    public PartnershipDto(Long id, String titile, String small_title1, String small_contnet1, String small_sub1_content1, String small_sub1_content2, String small_sub1_content3, String small_contnet2, String small_title2, String small_sub2_content1, String small_sub2_content2, String small_sub2_content3, String small_contnet3, String small_title3, String small_sub3_content2, String small_sub3_content1, String small_sub3_content3) {
-        this.id = id;
+    public PartnershipDto(Long uid, String titile, String small_title1, String small_contnet1, String small_sub1_content1, String small_sub1_content2, String small_sub1_content3, String small_contnet2, String small_title2, String small_sub2_content1, String small_sub2_content2, String small_sub2_content3, String small_contnet3, String small_title3, String small_sub3_content2, String small_sub3_content1, String small_sub3_content3) {
+        this.uid = uid;
         this.titile = titile;
         this.small_title1 = small_title1;
         this.small_contnet1 = small_contnet1;
