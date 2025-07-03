@@ -8,7 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 @ToString
 public class BusinessIntroduceDto {
-    Long id; // 고유 ID
+    Long uid; // 고유 uid
     String business_title; // 사업 소개
     String business_overview; // 사업 개요
     String business_model_title; // 비즈니스 모델 제목
@@ -21,8 +21,8 @@ public class BusinessIntroduceDto {
     String competitive_advantage_content; // 경쟁 우위 내용
     Boolean is_active; // 활성화 여부
 
-    public BusinessIntroduceDto(Long id, String business_overview, String business_title, String business_model_title, String business_model_content, String business_model_image_url, String market_analysis_title, String market_analysis_image_url, String market_analysis_content, String competitive_advantage_title, String competitive_advantage_content, Boolean is_active) {
-        this.id = id;
+    public BusinessIntroduceDto(Long uid, String business_overview, String business_title, String business_model_title, String business_model_content, String business_model_image_url, String market_analysis_title, String market_analysis_image_url, String market_analysis_content, String competitive_advantage_title, String competitive_advantage_content, Boolean is_active) {
+        this.uid = uid;
         this.business_overview = business_overview;
         this.business_title = business_title;
         this.business_model_title = business_model_title;

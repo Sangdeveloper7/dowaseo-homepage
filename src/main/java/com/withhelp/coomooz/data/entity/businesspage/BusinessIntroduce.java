@@ -11,11 +11,11 @@ import lombok.*;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class BusinessIntroduceEntity extends BaseEntity {
+public class BusinessIntroduce extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long uid;
 
     @Column(columnDefinition = "TEXT")
     private String business_title;      // "사업 소개"

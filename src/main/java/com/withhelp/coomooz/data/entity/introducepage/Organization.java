@@ -6,22 +6,18 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-public class LocationEntity extends BaseEntity {
+public class Organization extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long uid;
 
     @Column
-    private String location; // 주소
+    private String title; // 조직도 팀소개
     @Column
-    private String phone_number; // 전화번호
-    @Column
-    private String email; // 이메일
-//
-//    @Column
-//    private String bus_number; // 버스 노선 번호
-//    @Column
-//    private String bus_stop; // 버스 하차 정류장
-//
+    private String content; // 전문성과 열정을 가진 팀원들이 함께합니다.
 
+    // 경영진
+
+    @Column
+    private int staff_count; // 현 직원 수
 }

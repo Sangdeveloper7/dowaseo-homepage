@@ -12,7 +12,7 @@ import lombok.*;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class CoreServiceEntity extends BaseEntity { // 메인 페이지 핵심 기술 부분 Entity
+public class CoreService extends BaseEntity { // 메인 페이지 핵심 기술 부분 Entity
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long uid;
