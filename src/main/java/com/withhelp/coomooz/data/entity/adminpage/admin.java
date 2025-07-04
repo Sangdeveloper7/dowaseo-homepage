@@ -6,16 +6,24 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.time.LocalDateTime;
+
 public class admin extends BaseEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // id 자동생성 Mainpage버전 확인용
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long uid;
 
-    @Column
+    @Column(name = "admin_id", nullable = false, unique = true)
     private String admin_id;
 
-    @Column
+    @Column(nullable = false)
     private String password;
+
+    @Column(name = "admin_name")
+    private String admin_name;
+
+    @Column(name = "last_login_at")
+    private LocalDateTime last_login_at;
 
 }

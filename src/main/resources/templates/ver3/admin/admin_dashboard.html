@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 관리자 - 대시보드</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-purple: #8000FF;
+            --primary-red: #FF0808;
+            --accent-green: #6FE175;
+            --accent-blue: #398DE1;
+            --accent-purple: #9162F3;
+            --accent-pink: #FE5290;
+            --accent-yellow: #FFC107;
+            --accent-light-blue: #43A3FF;
+            --accent-magenta: #FF538D;
+            --accent-violet: #DA00FF;
+            --soft-purple: #A78BFA;
+            --deep-purple: #7C3AED;
+            --soft-pink: #FFD9E8;
+            --soft-blue: #C4E1FF;
+            --soft-lavender: #DBC9FF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--accent-purple) 100%);
+            box-shadow: 0 25px 50px -12px rgba(128, 0, 255, 0.25);
+        }
+
+        .nav-item {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin: 4px 8px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            transform: translateX(4px);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, white 0%, rgba(255, 255, 255, 0.8) 100%);
+            border-left: 4px solid var(--primary-purple);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--accent-purple) 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(128, 0, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(128, 0, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--accent-pink) 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 8, 8, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 8, 8, 0.4);
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, var(--soft-lavender) 0%, var(--soft-blue) 100%);
+        }
+
+        .form-input {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(128, 0, 255, 0.1);
+            outline: none;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .upload-area {
+            border: 3px dashed var(--soft-purple);
+            background: var(--soft-pink);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-purple);
+            background: var(--soft-lavender);
+        }
+
+        .status-badge {
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+        }
+
+        .status-approved { background: var(--accent-green); color: white; }
+        .status-pending { background: var(--accent-yellow); color: #7c2d12; }
+        .status-rejected { background: var(--primary-red); color: white; }
+
+        .chart-container {
+            height: 400px;
+            position: relative;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+<div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <div class="sidebar w-64 text-white p-6 fixed h-full overflow-y-auto">
+        <div class="flex items-center mb-8">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                <span class="text-purple-600 font-bold text-lg">C</span>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold">꾸무즈</h1>
+                <p class="text-purple-200 text-sm">관리자 패널</p>
+            </div>
+        </div>
+
+        <nav class="space-y-2">
+            <a href="#dashboard" class="nav-item active flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="showSection('dashboard')">
+                <i class="fas fa-tachometer-alt mr-3"></i>
+                대시보드
+            </a>
+            <a href="#content" class="nav-item flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="showSection('content')">
+                <i class="fas fa-edit mr-3"></i>
+                컨텐츠 관리
+            </a>
+            <a href="#reviews" class="nav-item flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="showSection('reviews')">
+                <i class="fas fa-star mr-3"></i>
+                후기 관리
+            </a>
+            <a href="#notices" class="nav-item flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="showSection('notices')">
+                <i class="fas fa-bullhorn mr-3"></i>
+                공지사항 관리
+            </a>
+            <a href="#media" class="nav-item flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="showSection('media')">
+                <i class="fas fa-images mr-3"></i>
+                미디어 관리
+            </a>
+            <a href="#settings" class="nav-item flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="showSection('settings')">
+                <i class="fas fa-cog mr-3"></i>
+                설정
+            </a>
+            <div class="border-t border-purple-400 my-4"></div>
+            <a href="#" class="nav-item flex items-center p-3 text-white hover:text-purple-100 cursor-pointer" onclick="logout()">
+                <i class="fas fa-sign-out-alt mr-3"></i>
+                로그아웃
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-64 p-6">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-2">대시보드</h2>
+                <p class="text-gray-600">웹사이트 현황을 한눈에 확인하세요</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="card stat-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">총 방문자</p>
+                            <p class="text-3xl font-bold text-gray-900">12,847</p>
+                            <p class="text-green-500 text-sm">↑ 12% 증가</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-users text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stat-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">총 후기</p>
+                            <p class="text-3xl font-bold text-gray-900">2,156</p>
+                            <p class="text-green-500 text-sm">↑ 8% 증가</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-yellow-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stat-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">승인 대기</p>
+                            <p class="text-3xl font-bold text-gray-900">47</p>
+                            <p class="text-orange-500 text-sm">검토 필요</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-clock text-orange-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stat-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">문의 건수</p>
+                            <p class="text-3xl font-bold text-gray-900">324</p>
+                            <p class="text-blue-500 text-sm">이번 달</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-blue-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">월별 방문자 통계</h3>
+                    <div class="chart-container">
+                        <canvas id="visitorsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">후기 승인 현황</h3>
+                    <div class="chart-container">
+                        <canvas id="reviewsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="card p-6">
+                <h3 class="text-xl font-bold mb-4">최근 활동</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="font-medium">새로운 후기가 등록되었습니다</p>
+                            <p class="text-gray-600 text-sm">김민수님이 5성급 후기를 남겼습니다 - 2분 전</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="font-medium">새로운 문의가 접수되었습니다</p>
+                            <p class="text-gray-600 text-sm">파트너십 관련 문의 - 15분 전</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-2 h-2 bg-purple-400 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="font-medium">공지사항이 업데이트되었습니다</p>
+                            <p class="text-gray-600 text-sm">2024년 3분기 업데이트 소식 - 1시간 전</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Management Section -->
+        <div id="content" class="content-section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-2">컨텐츠 관리</h2>
+                <p class="text-gray-600">웹사이트 컨텐츠를 편집하고 관리하세요</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- CEO Message -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">대표 인사말</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">제목</label>
+                            <input type="text" class="form-input w-full p-3" value="안녕하세요, 꾸무즈 대표 이상현입니다">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">내용</label>
+                            <textarea class="form-input w-full p-3 h-32" placeholder="대표 인사말을 입력하세요...">꾸무즈는 아이들의 독서 습관 형성을 통해 더 밝은 미래를 만들어가는 기업입니다. 혁신적인 기술과 교육적 가치를 결합하여 아이들이 책과 친해질 수 있는 환경을 조성하고 있습니다.</textarea>
+                        </div>
+                        <button class="btn-primary text-white px-6 py-3 rounded-lg font-medium">저장</button>
+                    </div>
+                </div>
+
+                <!-- Company History -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">회사 연혁</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">2023년 12월</p>
+                                <p class="text-gray-600 text-sm">꾸무즈 서비스 정식 런칭</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-blue-500 hover:text-blue-700"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">2023년 6월</p>
+                                <p class="text-gray-600 text-sm">시드 투자 유치 완료</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-blue-500 hover:text-blue-700"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <button class="btn-primary text-white px-4 py-2 rounded-lg font-medium text-sm w-full">+ 새 연혁 추가</button>
+                    </div>
+                </div>
+
+                <!-- Business Introduction -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">사업 소개</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <h4 class="font-medium mb-2">독서 교육 사업</h4>
+                            <p class="text-gray-600 text-sm mb-3">아이들의 독서 습관 형성을 위한 혁신적인 교육 솔루션을 제공합니다.</p>
+                            <button class="text-blue-500 text-sm hover:text-blue-700">편집</button>
+                        </div>
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <h4 class="font-medium mb-2">기술 개발 사업</h4>
+                            <p class="text-gray-600 text-sm mb-3">AI와 게임화 기술을 활용한 교육 플랫폼을 개발합니다.</p>
+                            <button class="text-blue-500 text-sm hover:text-blue-700">편집</button>
+                        </div>
+                        <button class="btn-primary text-white px-4 py-2 rounded-lg font-medium text-sm w-full">+ 새 사업 추가</button>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">연락처 정보</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">회사 주소</label>
+                            <input type="text" class="form-input w-full p-3" value="서울시 강남구 테헤란로 123, 꾸무즈빌딩 5층">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">대표 전화</label>
+                            <input type="text" class="form-input w-full p-3" value="02-1234-5678">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">이메일</label>
+                            <input type="email" class="form-input w-full p-3" value="info@coomooz.com">
+                        </div>
+                        <button class="btn-primary text-white px-6 py-3 rounded-lg font-medium">저장</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Management Section -->
+        <div id="reviews" class="content-section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-2">후기 관리</h2>
+                <p class="text-gray-600">카카오톡 오픈채팅 후기를 관리하세요</p>
+            </div>
+
+            <div class="card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">후기 목록</h3>
+                    <div class="flex space-x-3">
+                        <select class="form-input px-4 py-2 rounded-lg border border-gray-300">
+                            <option>전체 상태</option>
+                            <option>승인 대기</option>
+                            <option>승인됨</option>
+                            <option>거부됨</option>
+                        </select>
+                        <button class="btn-primary text-white px-4 py-2 rounded-lg font-medium">필터 적용</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="table-header">
+                        <tr>
+                            <th class="text-left p-4 rounded-tl-lg">작성자</th>
+                            <th class="text-left p-4">내용</th>
+                            <th class="text-left p-4">평점</th>
+                            <th class="text-left p-4">상태</th>
+                            <th class="text-left p-4">작성일</th>
+                            <th class="text-left p-4 rounded-tr-lg">관리</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-purple-600 font-medium text-sm">김</span>
+                                    </div>
+                                    <span class="font-medium">김민수</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <p class="text-gray-700 truncate max-w-xs">아이가 정말 좋아해요! 30일 챌린지 완주했습니다.</p>
+                            </td>
+                            <td class="p-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="status-badge status-pending">승인 대기</span>
+                            </td>
+                            <td class="p-4 text-gray-600">2024-01-15</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="text-green-500 hover:text-green-700" title="승인">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700" title="거부">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="text-blue-500 hover:text-blue-700" title="편집">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-blue-600 font-medium text-sm">박</span>
+                                    </div>
+                                    <span class="font-medium">박지영</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <p class="text-gray-700 truncate max-w-xs">게임처럼 재미있어서 아이가 스스로 책을 읽어요</p>
+                            </td>
+                            <td class="p-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="status-badge status-approved">승인됨</span>
+                            </td>
+                            <td class="p-4 text-gray-600">2024-01-14</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="text-blue-500 hover:text-blue-700" title="편집">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700" title="삭제">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-green-600 font-medium text-sm">이</span>
+                                    </div>
+                                    <span class="font-medium">이준호</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <p class="text-gray-700 truncate max-w-xs">어휘력이 많이 늘었어요. 페이백도 받아서 좋습니다</p>
+                            </td>
+                            <td class="p-4">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="status-badge status-approved">승인됨</span>
+                            </td>
+                            <td class="p-4 text-gray-600">2024-01-13</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="text-blue-500 hover:text-blue-700" title="편집">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700" title="삭제">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between items-center mt-6">
+                    <p class="text-gray-600">총 156개의 후기</p>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">이전</button>
+                        <button class="px-3 py-2 bg-purple-600 text-white rounded-lg">1</button>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">2</button>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">3</button>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50">다음</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notices Management Section -->
+        <div id="notices" class="content-section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-2">공지사항 관리</h2>
+                <p class="text-gray-600">공지사항, Q&A, 보도자료를 관리하세요</p>
+            </div>
+
+            <div class="card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex space-x-4">
+                        <button class="px-4 py-2 bg-purple-600 text-white rounded-lg font-medium">공지사항</button>
+                        <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">Q&A</button>
+                        <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">보도자료</button>
+                    </div>
+                    <button class="btn-primary text-white px-4 py-2 rounded-lg font-medium">+ 새 글 작성</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="table-header">
+                        <tr>
+                            <th class="text-left p-4 rounded-tl-lg">제목</th>
+                            <th class="text-left p-4">작성자</th>
+                            <th class="text-left p-4">조회수</th>
+                            <th class="text-left p-4">작성일</th>
+                            <th class="text-left p-4 rounded-tr-lg">관리</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4">
+                                <div class="flex items-center">
+                                    <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded mr-2">공지</span>
+                                    <span class="font-medium">2024년 3분기 서비스 업데이트 안내</span>
+                                </div>
+                            </td>
+                            <td class="p-4 text-gray-600">관리자</td>
+                            <td class="p-4 text-gray-600">1,247</td>
+                            <td class="p-4 text-gray-600">2024-01-15</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="text-blue-500 hover:text-blue-700" title="편집">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700" title="삭제">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4">
+                                <span class="font-medium">꾸무즈 챌린지 이벤트 종료 안내</span>
+                            </td>
+                            <td class="p-4 text-gray-600">관리자</td>
+                            <td class="p-4 text-gray-600">892</td>
+                            <td class="p-4 text-gray-600">2024-01-12</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="text-blue-500 hover:text-blue-700" title="편집">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700" title="삭제">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4">
+                                <span class="font-medium">신규 도서 콘텐츠 추가 소식</span>
+                            </td>
+                            <td class="p-4 text-gray-600">관리자</td>
+                            <td class="p-4 text-gray-600">654</td>
+                            <td class="p-4 text-gray-600">2024-01-10</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="text-blue-500 hover:text-blue-700" title="편집">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700" title="삭제">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Management Section -->
+        <div id="media" class="content-section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-2">미디어 관리</h2>
+                <p class="text-gray-600">이미지와 미디어 파일을 관리하세요</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Upload Area -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">파일 업로드</h3>
+                    <div class="upload-area border-dashed border-3 p-8 text-center rounded-xl">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-purple-400 mb-4"></i>
+                        <p class="text-lg font-medium text-gray-700 mb-2">파일을 드래그하거나 클릭하여 업로드</p>
+                        <p class="text-gray-500 text-sm mb-4">JPG, PNG, GIF 파일 지원 (최대 10MB)</p>
+                        <button class="btn-primary text-white px-6 py-3 rounded-lg font-medium">파일 선택</button>
+                    </div>
+
+                    <div class="mt-6">
+                        <h4 class="font-medium mb-3">업로드 진행률</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-sm">
+                                <span>hero-image.jpg</span>
+                                <span class="text-green-500">완료</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Library -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">미디어 라이브러리</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="relative group cursor-pointer">
+                            <div class="aspect-square bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-white text-2xl"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="flex space-x-2">
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <div class="aspect-square bg-gradient-to-br from-blue-400 to-green-400 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-white text-2xl"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="flex space-x-2">
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer">
+                            <div class="aspect-square bg-gradient-to-br from-yellow-400 to-orange-400 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-white text-2xl"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                                <div class="flex space-x-2">
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="text-white hover:text-gray-300">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex justify-between items-center">
+                        <p class="text-gray-600 text-sm">총 47개 파일</p>
+                        <button class="text-purple-600 hover:text-purple-700 text-sm">전체 보기</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Storage Usage -->
+            <div class="card p-6 mt-6">
+                <h3 class="text-xl font-bold mb-4">저장공간 사용량</h3>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-600">사용량</span>
+                    <span class="font-medium">2.4GB / 10GB</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full" style="width: 24%"></div>
+                </div>
+                <div class="flex justify-between text-sm text-gray-500 mt-2">
+                    <span>24% 사용중</span>
+                    <span>7.6GB 남음</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="content-section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold gradient-text mb-2">설정</h2>
+                <p class="text-gray-600">사이트 설정을 관리하세요</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Site Settings -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">사이트 설정</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">사이트 제목</label>
+                            <input type="text" class="form-input w-full p-3" value="꾸무즈 - 아이들의 독서 습관 형성">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">사이트 설명</label>
+                            <textarea class="form-input w-full p-3 h-24" placeholder="사이트 설명을 입력하세요...">혁신적인 교육 기술로 아이들의 독서 습관을 형성하는 꾸무즈입니다.</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">메타 키워드</label>
+                            <input type="text" class="form-input w-full p-3" value="독서, 교육, 아이들, 습관형성, 꾸무즈">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Settings -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">다국어 설정</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <span class="w-8 h-6 bg-blue-500 rounded mr-3 flex items-center justify-center text-white text-xs">KO</span>
+                                <span class="font-medium">한국어</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-green-500 text-sm mr-2">기본 언어</span>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <span class="w-8 h-6 bg-red-500 rounded mr-3 flex items-center justify-center text-white text-xs">EN</span>
+                                <span class="font-medium">English</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <span class="w-8 h-6 bg-green-500 rounded mr-3 flex items-center justify-center text-white text-xs">JP</span>
+                                <span class="font-medium">日本語</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Settings -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">API 설정</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">아임웹 API 키</label>
+                            <input type="password" class="form-input w-full p-3" placeholder="API 키를 입력하세요...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">카카오 지도 API 키</label>
+                            <input type="password" class="form-input w-full p-3" placeholder="API 키를 입력하세요...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">구글 애널리틱스 ID</label>
+                            <input type="text" class="form-input w-full p-3" placeholder="GA-XXXXXXXXX">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backup Settings -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold mb-4">백업 설정</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">자동 백업</p>
+                                <p class="text-gray-600 text-sm">매일 새벽 2시에 자동으로 백업합니다</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-medium">마지막 백업</p>
+                                <p class="text-gray-600 text-sm">2024-01-15 02:00</p>
+                            </div>
+                            <button class="btn-secondary text-white px-4 py-2 rounded-lg font-medium">수동 백업</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-4">
+                <button class="px-6 py-3 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-50 font-medium">취소</button>
+                <button class="btn-primary text-white px-6 py-3 rounded-lg font-medium">설정 저장</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: var(--primary-purple);
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(26px);
+    }
+</style>
+
+<script>
+    // Navigation
+    function showSection(sectionId) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Show selected section
+        document.getElementById(sectionId).classList.add('active');
+
+        // Update navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => item.classList.remove('active'));
+        document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+    }
+
+    // Logout function
+    function logout() {
+        if (confirm('로그아웃 하시겠습니까?')) {
+            alert('로그아웃되었습니다.');
+            // Redirect to login page
+            window.location.href = '#login';
+        }
+    }
+
+    // Initialize Charts
+    window.addEventListener('DOMContentLoaded', function() {
+        // Visitors Chart
+        const visitorsCtx = document.getElementById('visitorsChart');
+        if (visitorsCtx) {
+            new Chart(visitorsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+                    datasets: [{
+                        label: '방문자 수',
+                        data: [1200, 1900, 3000, 2500, 2200, 3000, 3500, 4000, 3800, 4200, 4500, 4800],
+                        borderColor: 'rgb(128, 0, 255)',
+                        backgroundColor: 'rgba(128, 0, 255, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Reviews Chart
+        const reviewsCtx = document.getElementById('reviewsChart');
+        if (reviewsCtx) {
+            new Chart(reviewsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['승인됨', '승인 대기', '거부됨'],
+                    datasets: [{
+                        data: [1856, 47, 253],
+                        backgroundColor: [
+                            'rgb(111, 225, 117)',
+                            'rgb(255, 193, 7)',
+                            'rgb(255, 8, 8)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+
+    // File upload drag and drop
+    const uploadArea = document.querySelector('.upload-area');
+    if (uploadArea) {
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.backgroundColor = 'var(--soft-lavender)';
+        });
+
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.backgroundColor = 'var(--soft-pink)';
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.backgroundColor = 'var(--soft-pink)';
+            // Handle file upload here
+            alert('파일 업로드 기능이 실행됩니다.');
+        });
+    }
+</script>
+</body>
+</html>

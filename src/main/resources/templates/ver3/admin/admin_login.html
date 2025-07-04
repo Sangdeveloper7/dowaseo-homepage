@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 관리자 - 로그인</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 50%, #DA00FF 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .input-focus:focus {
+            border-color: #8000FF;
+            box-shadow: 0 0 0 3px rgba(128, 0, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8000FF 0%, #9162F3 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(128, 0, 255, 0.3);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .security-badge {
+            background: linear-gradient(135deg, #6FE175 0%, #43A3FF 100%);
+        }
+
+        .warning-badge {
+            background: linear-gradient(135deg, #FFC107 0%, #FF538D 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+<!-- Background Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-20 left-20 w-32 h-32 bg-purple-300 rounded-full opacity-20 floating"></div>
+    <div class="absolute top-40 right-32 w-24 h-24 bg-pink-300 rounded-full opacity-20 floating" style="animation-delay: -1s;"></div>
+    <div class="absolute bottom-32 left-40 w-28 h-28 bg-blue-300 rounded-full opacity-20 floating" style="animation-delay: -2s;"></div>
+    <div class="absolute bottom-20 right-20 w-20 h-20 bg-green-300 rounded-full opacity-20 floating" style="animation-delay: -3s;"></div>
+</div>
+
+<!-- Main Container -->
+<div class="w-full max-w-md fade-in">
+    <!-- Logo Section -->
+    <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full shadow-lg mb-4 floating">
+            <i class="fas fa-book-reader text-3xl text-purple-600"></i>
+        </div>
+        <h1 class="text-4xl font-bold text-white mb-2">꾸무즈</h1>
+        <p class="text-white text-opacity-80 text-lg">COOMOOZ</p>
+        <div class="mt-4 inline-block px-4 py-2 bg-red-500 bg-opacity-20 rounded-full">
+                <span class="text-white text-sm font-medium">
+                    <i class="fas fa-shield-alt mr-2"></i>관리자 시스템
+                </span>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="glass-effect rounded-2xl p-8 shadow-2xl">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-white mb-2">관리자 로그인</h2>
+            <p class="text-white text-opacity-70">시스템 관리를 위한 인증이 필요합니다</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <!-- Admin ID Input -->
+            <div>
+                <label class="block text-white text-sm font-medium mb-2">
+                    <i class="fas fa-user mr-2"></i>관리자 ID
+                </label>
+                <input
+                        type="text"
+                        id="adminId"
+                        class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-white placeholder-opacity-60 input-focus focus:outline-none"
+                        placeholder="관리자 ID를 입력하세요"
+                        required
+                >
+            </div>
+
+            <!-- Password Input -->
+            <div>
+                <label class="block text-white text-sm font-medium mb-2">
+                    <i class="fas fa-lock mr-2"></i>비밀번호
+                </label>
+                <div class="relative">
+                    <input
+                            type="password"
+                            id="adminPassword"
+                            class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-white placeholder-opacity-60 input-focus focus:outline-none pr-12"
+                            placeholder="비밀번호를 입력하세요"
+                            required
+                    >
+                    <button
+                            type="button"
+                            onclick="togglePassword()"
+                            class="absolute right-3 top-1/2 transform -translate-y-1/2 text-white text-opacity-60 hover:text-opacity-100"
+                    >
+                        <i id="eyeIcon" class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="flex items-center justify-between">
+                <label class="flex items-center text-white text-sm">
+                    <input type="checkbox" class="mr-2 rounded">
+                    로그인 상태 유지
+                </label>
+                <a href="#" class="text-white text-opacity-70 hover:text-opacity-100 text-sm">
+                    비밀번호 찾기
+                </a>
+            </div>
+
+            <!-- Login Button -->
+            <button
+                    type="submit"
+                    class="w-full btn-primary text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:ring-4 focus:ring-purple-300"
+            >
+                <i class="fas fa-sign-in-alt mr-2"></i>관리자 로그인
+            </button>
+        </form>
+
+        <!-- Security Notice -->
+        <div class="mt-6 space-y-3">
+            <div class="security-badge rounded-lg p-3">
+                <div class="flex items-center text-white text-sm">
+                    <i class="fas fa-shield-check mr-2"></i>
+                    <span>SSL 보안 연결로 안전하게 보호됩니다</span>
+                </div>
+            </div>
+
+            <div class="warning-badge rounded-lg p-3">
+                <div class="flex items-center text-white text-sm">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <span>관리자 계정은 인가된 사용자만 접근 가능합니다</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <p class="text-white text-opacity-60 text-sm">
+            © 2024 꾸무즈(COOMOOZ). 모든 권리 보유.
+        </p>
+        <div class="flex justify-center items-center mt-2 space-x-4">
+                <span class="text-white text-opacity-60 text-xs">
+                    <i class="fas fa-clock mr-1"></i>마지막 로그인: 2024.06.19 09:30
+                </span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Password toggle functionality
+    function togglePassword() {
+        const passwordInput = document.getElementById('adminPassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            eyeIcon.className = 'fas fa-eye-slash';
+        } else {
+            passwordInput.type = 'password';
+            eyeIcon.className = 'fas fa-eye';
+        }
+    }
+
+    // Form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const adminId = document.getElementById('adminId').value;
+        const adminPassword = document.getElementById('adminPassword').value;
+
+        // Simple validation (in real implementation, this would be server-side)
+        if (adminId && adminPassword) {
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>로그인 중...';
+            submitBtn.disabled = true;
+
+            // Simulate login process
+            setTimeout(() => {
+                alert('로그인 성공!\n관리자 대시보드로 이동합니다.');
+                // In real implementation, redirect to admin dashboard
+                // window.location.href = 'admin-dashboard.html';
+
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+    });
+
+    // Add some interactive effects
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+            this.parentElement.style.transition = 'transform 0.2s ease';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    });
+
+    // Security timer (optional feature)
+    let securityTimer = 300; // 5 minutes
+
+    function updateSecurityTimer() {
+        const minutes = Math.floor(securityTimer / 60);
+        const seconds = securityTimer % 60;
+
+        if (securityTimer <= 0) {
+            alert('보안을 위해 페이지가 새로고침됩니다.');
+            location.reload();
+        }
+
+        securityTimer--;
+    }
+
+    // Start security timer
+    setInterval(updateSecurityTimer, 1000);
+
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Alt + L for quick focus on login field
+        if (e.altKey && e.key === 'l') {
+            e.preventDefault();
+            document.getElementById('adminId').focus();
+        }
+    });
+</script>
+</body>
+</html>
