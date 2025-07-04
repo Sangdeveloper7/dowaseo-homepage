@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 - 공지사항</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 100%);
+        }
+
+        .gradient-bg-2 {
+            background: linear-gradient(135deg, #6FE175 0%, #398DE1 100%);
+        }
+
+        .gradient-bg-3 {
+            background: linear-gradient(135deg, #9162F3 0%, #FE5290 100%);
+        }
+
+        .gradient-bg-4 {
+            background: linear-gradient(135deg, #43A3FF 0%, #DA00FF 100%);
+        }
+
+        .gradient-bg-5 {
+            background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 100%);
+        }
+
+        .tab-inactive {
+            background: linear-gradient(135deg, #FFD9E8 0%, #C4E1FF 100%);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-animation {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="gradient-bg text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-6">
+            <div class="flex items-center">
+                <div class="bg-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                    <i class="fas fa-book-reader text-2xl" style="color: #8000FF;"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">꾸무즈</h1>
+                    <p class="text-sm opacity-90">COOMOOZ</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="hover:text-gray-200 transition-colors">홈</a>
+                <a href="#" class="hover:text-gray-200 transition-colors">회사소개</a>
+                <a href="#" class="hover:text-gray-200 transition-colors">사업소개</a>
+                <a href="#" class="hover:text-gray-200 transition-colors">후기</a>
+                <a href="#" class="text-yellow-300 font-semibold">공지사항</a>
+                <a href="#" class="hover:text-gray-200 transition-colors">고객센터</a>
+            </nav>
+            <div class="md:hidden">
+                <button class="text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative py-20 overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-0 left-0 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+        <div class="absolute top-0 right-0 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse animation-delay-2000"></div>
+        <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse animation-delay-4000"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="floating-animation">
+            <i class="fas fa-megaphone text-6xl mb-6" style="color: #8000FF;"></i>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            공지사항
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+            꾸무즈의 최신 소식과 중요한 공지사항을 확인하세요
+        </p>
+        <div class="flex items-center justify-center space-x-4">
+            <div class="bg-white rounded-full px-6 py-3 shadow-lg">
+                <span class="text-gray-700 font-semibold">📢 최신 업데이트</span>
+            </div>
+            <div class="bg-white rounded-full px-6 py-3 shadow-lg">
+                <span class="text-gray-700 font-semibold">❓ 자주 묻는 질문</span>
+            </div>
+            <div class="bg-white rounded-full px-6 py-3 shadow-lg">
+                <span class="text-gray-700 font-semibold">📰 보도자료</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tab Navigation -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex justify-center mb-12">
+        <div class="bg-white rounded-full p-2 shadow-lg">
+            <div class="flex space-x-2">
+                <button onclick="showTab('notices')" id="notices-tab" class="tab-active text-white px-8 py-3 rounded-full font-semibold transition-all">
+                    <i class="fas fa-bell mr-2"></i>공지사항
+                </button>
+                <button onclick="showTab('qna')" id="qna-tab" class="tab-inactive text-gray-700 px-8 py-3 rounded-full font-semibold transition-all">
+                    <i class="fas fa-question-circle mr-2"></i>Q&A
+                </button>
+                <button onclick="showTab('press')" id="press-tab" class="tab-inactive text-gray-700 px-8 py-3 rounded-full font-semibold transition-all">
+                    <i class="fas fa-newspaper mr-2"></i>보도자료
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 공지사항 Tab -->
+    <div id="notices-content" class="tab-content animate-fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 공지사항 1 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="gradient-bg h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">중요</span>
+                        <span class="text-gray-500 text-sm">2024.01.15</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">신규 교육 프로그램 런칭 안내</h3>
+                    <p class="text-gray-600 mb-4">꾸무즈의 새로운 AI 기반 맞춤형 독서 교육 프로그램이 출시되었습니다. 더욱 효과적인 학습 경험을 제공합니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">👀 2,840</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">자세히 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공지사항 2 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="gradient-bg-2 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">일반</span>
+                        <span class="text-gray-500 text-sm">2024.01.10</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">개인정보 처리방침 변경 안내</h3>
+                    <p class="text-gray-600 mb-4">개인정보보호법 개정에 따른 개인정보 처리방침이 업데이트되었습니다. 변경 사항을 확인해 주세요.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">👀 1,520</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">자세히 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공지사항 3 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="gradient-bg-3 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">이벤트</span>
+                        <span class="text-gray-500 text-sm">2024.01.05</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">겨울방학 특별 할인 이벤트</h3>
+                    <p class="text-gray-600 mb-4">겨울방학을 맞아 모든 교육 프로그램을 30% 할인된 가격으로 만나보세요. 기간 한정 이벤트입니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">👀 5,230</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">자세히 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공지사항 4 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="gradient-bg-4 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm font-semibold">업데이트</span>
+                        <span class="text-gray-500 text-sm">2023.12.28</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">모바일 앱 2.0 업데이트</h3>
+                    <p class="text-gray-600 mb-4">더욱 편리해진 사용자 인터페이스와 새로운 기능들이 추가된 모바일 앱 2.0이 출시되었습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">👀 3,670</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">자세히 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공지사항 5 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="gradient-bg-5 h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-semibold">시스템</span>
+                        <span class="text-gray-500 text-sm">2023.12.20</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">서버 정기 점검 안내</h3>
+                    <p class="text-gray-600 mb-4">더 나은 서비스 제공을 위한 서버 정기 점검이 예정되어 있습니다. 점검 시간 동안 일시적인 서비스 중단이 있을 수 있습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">👀 1,890</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">자세히 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 공지사항 6 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="gradient-bg h-2"></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm font-semibold">채용</span>
+                        <span class="text-gray-500 text-sm">2023.12.15</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">2024년 상반기 신입사원 모집</h3>
+                    <p class="text-gray-600 mb-4">꾸무즈와 함께 성장할 열정적인 인재를 모집합니다. 다양한 직무 분야에서 여러분을 기다리고 있습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">👀 4,560</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">자세히 보기 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A Tab -->
+    <div id="qna-content" class="tab-content hidden">
+        <div class="space-y-6">
+            <!-- Q&A 1 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="bg-blue-100 rounded-full p-3">
+                        <i class="fas fa-question text-blue-600 text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">꾸무즈 교육 프로그램은 어떤 연령대에 적합한가요?</h3>
+                        <p class="text-gray-600 mb-4">꾸무즈는 만 4세부터 초등학교 6학년까지의 아이들을 대상으로 한 독서 교육 프로그램입니다. 각 연령대별로 최적화된 콘텐츠와 학습 방법을 제공하여 아이들의 발달 단계에 맞는 효과적인 학습이 가능합니다.</p>
+                        <div class="flex items-center justify-between">
+                                <span class="flex items-center text-sm text-gray-500">
+                                    <i class="far fa-clock mr-1"></i>
+                                    2024.01.12
+                                </span>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">도움이 됐어요 👍 124</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q&A 2 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="bg-green-100 rounded-full p-3">
+                        <i class="fas fa-question text-green-600 text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">교육 프로그램의 수강료는 어떻게 되나요?</h3>
+                        <p class="text-gray-600 mb-4">꾸무즈는 다양한 수강료 옵션을 제공합니다. 기본 프로그램은 월 39,000원부터 시작하며, 프리미엄 프로그램은 월 79,000원입니다. 연간 결제 시 20% 할인 혜택을 받을 수 있으며, 첫 달은 무료 체험이 가능합니다.</p>
+                        <div class="flex items-center justify-between">
+                                <span class="flex items-center text-sm text-gray-500">
+                                    <i class="far fa-clock mr-1"></i>
+                                    2024.01.08
+                                </span>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">도움이 됐어요 👍 89</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q&A 3 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="bg-purple-100 rounded-full p-3">
+                        <i class="fas fa-question text-purple-600 text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">AI 기반 학습 분석은 어떻게 작동하나요?</h3>
+                        <p class="text-gray-600 mb-4">꾸무즈의 AI 시스템은 아이의 독서 패턴, 이해도, 관심사를 실시간으로 분석합니다. 이를 통해 개인별 맞춤형 콘텐츠를 추천하고, 학습 진도를 체계적으로 관리할 수 있습니다. 또한 부모님께 상세한 학습 리포트를 제공합니다.</p>
+                        <div class="flex items-center justify-between">
+                                <span class="flex items-center text-sm text-gray-500">
+                                    <i class="far fa-clock mr-1"></i>
+                                    2024.01.05
+                                </span>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">도움이 됐어요 👍 156</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q&A 4 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="bg-pink-100 rounded-full p-3">
+                        <i class="fas fa-question text-pink-600 text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">온라인 수업과 오프라인 수업의 차이점은 무엇인가요?</h3>
+                        <p class="text-gray-600 mb-4">온라인 수업은 집에서 편리하게 수강할 수 있으며, 24시간 언제든지 학습이 가능합니다. 오프라인 수업은 직접적인 상호작용과 더 깊이 있는 토론이 가능하며, 사회성 발달에도 도움이 됩니다. 두 방식 모두 동일한 커리큘럼을 제공합니다.</p>
+                        <div class="flex items-center justify-between">
+                                <span class="flex items-center text-sm text-gray-500">
+                                    <i class="far fa-clock mr-1"></i>
+                                    2024.01.03
+                                </span>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">도움이 됐어요 👍 73</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q&A 5 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="bg-yellow-100 rounded-full p-3">
+                        <i class="fas fa-question text-yellow-600 text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">중도 해지 시 환불 정책은 어떻게 되나요?</h3>
+                        <p class="text-gray-600 mb-4">꾸무즈는 투명한 환불 정책을 운영합니다. 수강 시작 후 7일 이내에는 100% 환불이 가능하며, 그 이후에는 남은 수강 기간에 대해 일할 계산하여 환불해 드립니다. 단, 특별 할인 프로그램의 경우 별도의 환불 조건이 적용될 수 있습니다.</p>
+                        <div class="flex items-center justify-between">
+                                <span class="flex items-center text-sm text-gray-500">
+                                    <i class="far fa-clock mr-1"></i>
+                                    2023.12.30
+                                </span>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold">도움이 됐어요 👍 45</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 보도자료 Tab -->
+    <div id="press-content" class="tab-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- 보도자료 1 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center">
+                    <i class="fas fa-newspaper text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">한국경제</span>
+                        <span class="text-gray-500 text-sm">2024.01.15</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">꾸무즈, AI 기반 독서 교육 플랫폼으로 시리즈 A 투자 유치</h3>
+                    <p class="text-gray-600 mb-4">에듀테크 스타트업 꾸무즈가 AI 기반 맞춤형 독서 교육 플랫폼 개발을 위해 100억 원 규모의 시리즈 A 투자를 성공적으로 유치했다고 발표했습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">📰 한국경제</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">원문 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 보도자료 2 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-r from-blue-400 to-green-400 flex items-center justify-center">
+                    <i class="fas fa-trophy text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">조선일보</span>
+                        <span class="text-gray-500 text-sm">2024.01.10</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">꾸무즈, '2024 대한민국 교육 혁신 대상' 수상</h3>
+                    <p class="text-gray-600 mb-4">꾸무즈가 독창적인 AI 기반 독서 교육 시스템으로 '2024 대한민국 교육 혁신 대상'을 수상하며 에듀테크 분야의 선두주자로 인정받았습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">📰 조선일보</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">원문 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 보도자료 3 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-r from-green-400 to-blue-400 flex items-center justify-center">
+                    <i class="fas fa-handshake text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">교육부</span>
+                        <span class="text-gray-500 text-sm">2024.01.05</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">교육부와 꾸무즈, 공교육 디지털 전환 MOU 체결</h3>
+                    <p class="text-gray-600 mb-4">교육부와 꾸무즈가 공교육 디지털 전환을 위한 업무협약을 체결하고, 전국 초등학교에 AI 독서 교육 프로그램을 도입하기로 했습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">📰 교육부</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">원문 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 보도자료 4 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-r from-pink-400 to-purple-400 flex items-center justify-center">
+                    <i class="fas fa-globe-asia text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-semibold">벤처스퀘어</span>
+                        <span class="text-gray-500 text-sm">2023.12.28</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">꾸무즈, 동남아시아 시장 진출 본격화</h3>
+                    <p class="text-gray-600 mb-4">꾸무즈가 싱가포르, 말레이시아, 태국 등 동남아시아 3개국에 현지 법인을 설립하고 글로벌 시장 진출에 나서겠다고 발표했습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">📰 벤처스퀘어</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">원문 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 보도자료 5 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-r from-yellow-400 to-orange-400 flex items-center justify-center">
+                    <i class="fas fa-users text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm font-semibold">매일경제</span>
+                        <span class="text-gray-500 text-sm">2023.12.20</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">꾸무즈 누적 사용자 100만 명 돌파</h3>
+                    <p class="text-gray-600 mb-4">꾸무즈가 서비스 출시 3년 만에 누적 사용자 100만 명을 돌파하며 국내 대표 에듀테크 플랫폼으로 자리매김했다고 발표했습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">📰 매일경제</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">원문 보기 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 보도자료 6 -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-r from-indigo-400 to-purple-400 flex items-center justify-center">
+                    <i class="fas fa-rocket text-white text-6xl"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-sm font-semibold">스타트업투데이</span>
+                        <span class="text-gray-500 text-sm">2023.12.15</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">꾸무즈, K-스타트업 그랜드 챌린지 최우수상 수상</h3>
+                    <p class="text-gray-600 mb-4">꾸무즈가 중소벤처기업부 주관 'K-스타트업 그랜드 챌린지 2023'에서 최우수상을 수상하며 글로벌 스타트업으로서의 역량을 인정받았습니다.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">📰 스타트업투데이</span>
+                        <button class="text-purple-600 hover:text-purple-800 font-semibold">원문 보기 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="gradient-bg py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                더 많은 정보가 필요하신가요?
+            </h2>
+            <p class="text-xl md:text-2xl text-white opacity-90 mb-8">
+                꾸무즈에 대한 궁금한 점이 있으시면 언제든지 문의해 주세요
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-phone mr-2"></i>
+                    전화 문의하기
+                </button>
+                <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    <i class="fas fa-envelope mr-2"></i>
+                    이메일 문의하기
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center mb-4">
+                    <div class="bg-purple-600 rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                        <i class="fas fa-book-reader text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">꾸무즈</h3>
+                        <p class="text-sm text-gray-400">COOMOOZ</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-4">
+                    아이들의 독서 습관 형성을 위한<br>
+                    최고의 교육 파트너
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4">회사</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">회사소개</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">사업소개</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">투자정보</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">채용정보</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4">서비스</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">독서 프로그램</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">AI 학습 분석</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">맞춤형 추천</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">학습 리포트</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4">고객지원</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">공지사항</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">자주 묻는 질문</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">1:1 문의</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">서비스 이용약관</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-8 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2024 꾸무즈(COOMOOZ). All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">개인정보처리방침</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">이용약관</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">쿠키정책</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function showTab(tabName) {
+        // Hide all tab contents
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(content => {
+            content.classList.add('hidden');
+            content.classList.remove('animate-fade-in');
+        });
+
+        // Remove active class from all tabs
+        const tabs = document.querySelectorAll('[id$="-tab"]');
+        tabs.forEach(tab => {
+            tab.classList.remove('tab-active');
+            tab.classList.add('tab-inactive');
+            tab.classList.remove('text-white');
+            tab.classList.add('text-gray-700');
+        });
+
+        // Show selected tab content
+        const selectedContent = document.getElementById(tabName + '-content');
+        const selectedTab = document.getElementById(tabName + '-tab');
+
+        selectedContent.classList.remove('hidden');
+        selectedContent.classList.add('animate-fade-in');
+
+        selectedTab.classList.remove('tab-inactive');
+        selectedTab.classList.add('tab-active');
+        selectedTab.classList.remove('text-gray-700');
+        selectedTab.classList.add('text-white');
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Add scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fade-in');
+            }
+        });
+    }, observerOptions);
+
+    // Observe all cards
+    document.querySelectorAll('.card-hover').forEach(card => {
+        observer.observe(card);
+    });
+</script>
+</body>
+</html>
