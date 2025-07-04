@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 - 후기</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .gradient-bg-1 {
+            background: linear-gradient(135deg, #8000FF 0%, #9162F3 100%);
+        }
+
+        .gradient-bg-2 {
+            background: linear-gradient(135deg, #FF0808 0%, #FE5290 100%);
+        }
+
+        .gradient-bg-3 {
+            background: linear-gradient(135deg, #6FE175 0%, #43A3FF 100%);
+        }
+
+        .gradient-bg-4 {
+            background: linear-gradient(135deg, #DA00FF 0%, #A78BFA 100%);
+        }
+
+        .gradient-bg-5 {
+            background: linear-gradient(135deg, #FFC107 0%, #FF538D 100%);
+        }
+
+        .gradient-bg-6 {
+            background: linear-gradient(135deg, #398DE1 0%, #7C3AED 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .star-rating {
+            color: #FFC107;
+        }
+
+        .media-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+
+        .news-badge {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <div class="text-2xl font-bold" style="color: #8000FF;">꾸무즈</div>
+                <div class="text-sm text-gray-500 ml-2">COOMOOZ</div>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">홈</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">회사소개</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">사업소개</a>
+                    <a href="#" class="text-purple-600 px-3 py-2 text-sm font-medium border-b-2 border-purple-600">후기</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">공지사항</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 px-3 py-2 text-sm font-medium transition-colors">고객센터</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-globe mr-1"></i> EN
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="gradient-bg-1 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="floating">
+            <i class="fas fa-star text-6xl mb-6 text-yellow-300"></i>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold mb-6">
+            실제 사용자들의
+            <span class="text-yellow-300">생생한 후기</span>
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 opacity-90">
+            꾸무즈와 함께한 아이들과 부모님들의 변화 이야기를 만나보세요
+        </p>
+        <div class="flex flex-wrap justify-center gap-6 mb-12">
+            <div class="bg-white bg-opacity-20 px-6 py-4 rounded-full">
+                <span class="text-2xl font-bold">98%</span>
+                <div class="text-sm">만족도</div>
+            </div>
+            <div class="bg-white bg-opacity-20 px-6 py-4 rounded-full">
+                <span class="text-2xl font-bold">2,847</span>
+                <div class="text-sm">후기 개수</div>
+            </div>
+            <div class="bg-white bg-opacity-20 px-6 py-4 rounded-full">
+                <span class="text-2xl font-bold">4.9/5</span>
+                <div class="text-sm">평균 평점</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kakao Chat Reviews Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                <i class="fab fa-kakao text-yellow-400 mr-3"></i>
+                카카오톡 오픈채팅 후기
+            </h2>
+            <p class="text-xl text-gray-600">실시간으로 공유되는 부모님들의 진솔한 이야기</p>
+            <div class="w-24 h-1 gradient-bg-2 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Review Card 1 -->
+            <div class="review-card rounded-2xl p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 gradient-bg-3 rounded-full flex items-center justify-center text-white font-bold">
+                        김○○
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">김○○님</div>
+                        <div class="text-sm text-gray-500">7세 자녀 부모</div>
+                    </div>
+                </div>
+                <div class="star-rating mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-gray-600 ml-2">5.0</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "아이가 책을 거의 안 읽었는데 꾸무즈 시작한 후 매일 30분씩 읽어요! 챌린지 완료하고 페이백도 받았어요. 정말 신기해요! 💕"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.05.15
+                </div>
+            </div>
+
+            <!-- Review Card 2 -->
+            <div class="review-card rounded-2xl p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 gradient-bg-4 rounded-full flex items-center justify-center text-white font-bold">
+                        박○○
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">박○○님</div>
+                        <div class="text-sm text-gray-500">9세 자녀 부모</div>
+                    </div>
+                </div>
+                <div class="star-rating mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-gray-600 ml-2">5.0</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "60일 챌린지 100% 완료! 아이 어휘력이 확실히 늘었고 독서량도 3배 증가했어요. 가격 대비 효과 최고입니다! 👍"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.05.10
+                </div>
+            </div>
+
+            <!-- Review Card 3 -->
+            <div class="review-card rounded-2xl p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 gradient-bg-5 rounded-full flex items-center justify-center text-white font-bold">
+                        이○○
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">이○○님</div>
+                        <div class="text-sm text-gray-500">5세 자녀 부모</div>
+                    </div>
+                </div>
+                <div class="star-rating mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-gray-600 ml-2">5.0</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "게임만 좋아하던 아이가 이제 책 읽는 걸 게임처럼 즐겨요! 인증샷 올리는 것도 스스로 하고, 정말 신기한 변화예요! ✨"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.05.08
+                </div>
+            </div>
+
+            <!-- Review Card 4 -->
+            <div class="review-card rounded-2xl p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 gradient-bg-6 rounded-full flex items-center justify-center text-white font-bold">
+                        최○○
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">최○○님</div>
+                        <div class="text-sm text-gray-500">6세 자녀 부모</div>
+                    </div>
+                </div>
+                <div class="star-rating mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-gray-600 ml-2">5.0</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "오픈채팅방에서 다른 부모님들과 정보 공유하는 것도 너무 좋아요. 아이 독서 습관 잡는데 정말 도움 많이 됐어요! 🙌"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.05.03
+                </div>
+            </div>
+
+            <!-- Review Card 5 -->
+            <div class="review-card rounded-2xl p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 gradient-bg-1 rounded-full flex items-center justify-center text-white font-bold">
+                        정○○
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">정○○님</div>
+                        <div class="text-sm text-gray-500">8세 자녀 부모</div>
+                    </div>
+                </div>
+                <div class="star-rating mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-gray-600 ml-2">5.0</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "처음엔 반신반의했는데 정말 효과 대박이에요! 아이가 스스로 책 읽는 시간을 만들어요. 꾸무즈 만나서 너무 다행! 🎉"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.04.28
+                </div>
+            </div>
+
+            <!-- Review Card 6 -->
+            <div class="review-card rounded-2xl p-6 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 gradient-bg-2 rounded-full flex items-center justify-center text-white font-bold">
+                        장○○
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">장○○님</div>
+                        <div class="text-sm text-gray-500">10세 자녀 부모</div>
+                    </div>
+                </div>
+                <div class="star-rating mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-gray-600 ml-2">5.0</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "학교 선생님이 아이 독서량이 늘었다고 칭찬해주셨어요! 30일 챌린지로 시작해서 지금은 자연스럽게 습관이 됐네요! 📚"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.04.20
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <button class="gradient-bg-2 text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition-opacity">
+                <i class="fab fa-kakao mr-2"></i>
+                더 많은 후기 보기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Institution Case Studies -->
+<section class="py-20" style="background: linear-gradient(135deg, #FFD9E8 0%, #C4E1FF 50%, #DBC9FF 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-school text-blue-600 mr-3"></i>
+                기관 · 학교 도입 사례
+            </h2>
+            <p class="text-xl text-gray-600">전국 교육기관에서 검증된 꾸무즈의 효과</p>
+            <div class="w-24 h-1 gradient-bg-3 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Case Study 1 -->
+            <div class="media-card rounded-3xl p-8 card-hover">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 gradient-bg-6 rounded-2xl flex items-center justify-center text-white text-2xl">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-2xl font-bold text-gray-900">서울 ○○초등학교</h3>
+                        <p class="text-gray-600">전교생 480명 대상 도입</p>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="news-badge px-3 py-1 rounded-full text-sm">성공 사례</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">초등교육</span>
+                    </div>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                        "꾸무즈 도입 후 학생들의 독서량이 평균 <strong class="text-purple-600">250% 증가</strong>했습니다.
+                        게임화된 독서 시스템으로 아이들이 자발적으로 참여하게 되었고,
+                        학부모님들의 만족도도 매우 높습니다."
+                    </p>
+                    <div class="border-l-4 border-purple-500 pl-4 bg-purple-50 p-4 rounded-r-lg">
+                        <p class="text-purple-800 font-medium">
+                            <i class="fas fa-quote-left mr-2"></i>
+                            아이들이 책을 읽는 것을 놀이처럼 생각하게 되었어요.
+                            이런 변화는 처음 봅니다!
+                            <i class="fas fa-quote-right ml-2"></i>
+                        </p>
+                        <p class="text-purple-600 text-sm mt-2">- 김○○ 교장선생님</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-600">250%</div>
+                        <div class="text-sm text-gray-600">독서량 증가</div>
+                    </div>
+                    <div class="text-center p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl">
+                        <div class="text-2xl font-bold text-green-600">95%</div>
+                        <div class="text-sm text-gray-600">학부모 만족도</div>
+                    </div>
+                    <div class="text-center p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl">
+                        <div class="text-2xl font-bold text-purple-600">480명</div>
+                        <div class="text-sm text-gray-600">참여 학생</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div class="media-card rounded-3xl p-8 card-hover">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 gradient-bg-3 rounded-2xl flex items-center justify-center text-white text-2xl">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-2xl font-bold text-gray-900">부산 ○○도서관</h3>
+                        <p class="text-gray-600">어린이 독서 프로그램 운영</p>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="news-badge px-3 py-1 rounded-full text-sm">우수 사례</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">공공기관</span>
+                    </div>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                        "꾸무즈를 활용한 독서 프로그램으로 <strong class="text-green-600">어린이 도서관 이용률이 180% 증가</strong>했습니다.
+                        특히 디지털 네이티브 세대 아이들에게 매우 효과적인 독서 동기 부여 도구로 평가받고 있습니다."
+                    </p>
+                    <div class="border-l-4 border-green-500 pl-4 bg-green-50 p-4 rounded-r-lg">
+                        <p class="text-green-800 font-medium">
+                            <i class="fas fa-quote-left mr-2"></i>
+                            아이들이 도서관에 와서 책 읽는 걸 기다려요.
+                            부모님들도 함께 참여하셔서 가족 독서 문화가 확산되고 있어요!
+                            <i class="fas fa-quote-right ml-2"></i>
+                        </p>
+                        <p class="text-green-600 text-sm mt-2">- 박○○ 사서님</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-xl">
+                        <div class="text-2xl font-bold text-green-600">180%</div>
+                        <div class="text-sm text-gray-600">이용률 증가</div>
+                    </div>
+                    <div class="text-center p-4 bg-gradient-to-r from-teal-50 to-blue-50 rounded-xl">
+                        <div class="text-2xl font-bold text-teal-600">92%</div>
+                        <div class="text-sm text-gray-600">참여 완료율</div>
+                    </div>
+                    <div class="text-center p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-600">320명</div>
+                        <div class="text-sm text-gray-600">월 참여 아동</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold gradient-bg-1 bg-clip-text text-transparent">127개</div>
+                    <div class="text-gray-600">도입 기관</div>
+                </div>
+                <div class="p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold gradient-bg-2 bg-clip-text text-transparent">8,500명</div>
+                    <div class="text-gray-600">참여 학생</div>
+                </div>
+                <div class="p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold gradient-bg-3 bg-clip-text text-transparent">96%</div>
+                    <div class="text-gray-600">만족도</div>
+                </div>
+                <div class="p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="text-3xl font-bold gradient-bg-4 bg-clip-text text-transparent">15개</div>
+                    <div class="text-gray-600">시도 교육청</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Media & Press -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-newspaper text-red-600 mr-3"></i>
+                언론 보도 자료
+            </h2>
+            <p class="text-xl text-gray-600">주요 언론에서 주목받는 꾸무즈의 혁신</p>
+            <div class="w-24 h-1 gradient-bg-2 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            <!-- News Article 1 -->
+            <div class="media-card rounded-2xl overflow-hidden card-hover">
+                <div class="gradient-bg-2 p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
+                                주요 일간지
+                            </span>
+                        <span class="text-xs opacity-80">2024.05.20</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">
+                        "꾸무즈, 아이들 독서 습관 혁명... 게임처럼 즐기는 독서"
+                    </h3>
+                    <p class="text-sm opacity-90">
+                        독서 교육 전문 기업 꾸무즈가 개발한 혁신적인 독서 습관 형성 시스템이 교육계의 주목을 받고 있다...
+                    </p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                            <span>
+                                <i class="fas fa-eye mr-1"></i>
+                                조회 12,847
+                            </span>
+                        <span>
+                                <i class="fas fa-share mr-1"></i>
+                                공유 248
+                            </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Article 2 -->
+            <div class="media-card rounded-2xl overflow-hidden card-hover">
+                <div class="gradient-bg-4 p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
+                                교육 전문지
+                            </span>
+                        <span class="text-xs opacity-80">2024.05.15</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">
+                        "디지털 시대 독서 교육의 새로운 패러다임, 꾸무즈가 제시"
+                    </h3>
+                    <p class="text-sm opacity-90">
+                        전국 100여 개 초등학교에 도입된 꾸무즈 시스템의 성과가 주목받고 있다. 학생들의 독서량 증가는 물론...
+                    </p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                            <span>
+                                <i class="fas fa-eye mr-1"></i>
+                                조회 8,921
+                            </span>
+                        <span>
+                                <i class="fas fa-share mr-1"></i>
+                                공유 156
+                            </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Article 3 -->
+            <div class="media-card rounded-2xl overflow-hidden card-hover">
+                <div class="gradient-bg-3 p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
+                                IT 전문지
+                            </span>
+                        <span class="text-xs opacity-80">2024.05.10</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">
+                        "에듀테크 스타트업 꾸무즈, 시리즈 A 투자 유치 성공"
+                    </h3>
+                    <p class="text-sm opacity-90">
+                        독서 교육 플랫폼 꾸무즈가 시리즈 A 라운드에서 50억원 규모의 투자를 성공적으로 유치했다고 발표했다...
+                    </p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                            <span>
+                                <i class="fas fa-eye mr-1"></i>
+                                조회 15,234
+                            </span>
+                        <span>
+                                <i class="fas fa-share mr-1"></i>
+                                공유 892
+                            </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Article 4 -->
+            <div class="media-card rounded-2xl overflow-hidden card-hover">
+                <div class="gradient-bg-5 p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
+                                육아 전문지
+                            </span>
+                        <span class="text-xs opacity-80">2024.05.08</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">
+                        "부모들 사이에서 입소문, 꾸무즈로 우리 아이 독서왕 만들기"
+                    </h3>
+                    <p class="text-sm opacity-90">
+                        카카오톡 오픈채팅방을 통한 인증 시스템과 페이백 제도로 아이와 부모 모두 만족하는 독서 습관 형성...
+                    </p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                            <span>
+                                <i class="fas fa-eye mr-1"></i>
+                                조회 22,567
+                            </span>
+                        <span>
+                                <i class="fas fa-share mr-1"></i>
+                                공유 1,834
+                            </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Article 5 -->
+            <div class="media-card rounded-2xl overflow-hidden card-hover">
+                <div class="gradient-bg-6 p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
+                                경제 일간지
+                            </span>
+                        <span class="text-xs opacity-80">2024.05.05</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">
+                        "꾸무즈, 글로벌 에듀테크 시장 진출... 동남아 3개국 동시 론칭"
+                    </h3>
+                    <p class="text-sm opacity-90">
+                        국내 독서 교육 시장을 선도하고 있는 꾸무즈가 해외 시장 진출에 본격 나선다. 베트남, 태국, 인도네시아...
+                    </p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                            <span>
+                                <i class="fas fa-eye mr-1"></i>
+                                조회 18,945
+                            </span>
+                        <span>
+                                <i class="fas fa-share mr-1"></i>
+                                공유 567
+                            </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Article 6 -->
+            <div class="media-card rounded-2xl overflow-hidden card-hover">
+                <div class="gradient-bg-1 p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-xs font-semibold">
+                                방송사
+                            </span>
+                        <span class="text-xs opacity-80">2024.05.01</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">
+                        "[특집 다큐] 꾸무즈가 바꾼 우리 아이들의 독서 생활"
+                    </h3>
+                    <p class="text-sm opacity-90">
+                        KBS 교육다큐멘터리에서 꾸무즈를 통해 독서 습관을 형성한 아이들의 변화 과정을 심층 취재...
+                    </p>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                            <span>
+                                <i class="fas fa-eye mr-1"></i>
+                                조회 45,672
+                            </span>
+                        <span>
+                                <i class="fas fa-share mr-1"></i>
+                                공유 3,421
+                            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <button class="gradient-bg-1 text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition-opacity">
+                <i class="fas fa-newspaper mr-2"></i>
+                전체 보도자료 보기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="gradient-bg-1 text-white py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="floating">
+            <i class="fas fa-heart text-6xl mb-6 text-pink-300"></i>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">
+            꾸무즈와 함께
+            <span class="text-yellow-300">새로운 독서 여행</span>을 시작하세요
+        </h2>
+        <p class="text-xl mb-8 opacity-90">
+            수많은 가족들이 경험한 변화를 이제 여러분도 만나보세요
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors">
+                <i class="fas fa-rocket mr-2"></i>
+                무료 체험 신청하기
+            </button>
+            <button class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-purple-600 transition-colors">
+                <i class="fab fa-kakao mr-2"></i>
+                카카오톡 상담하기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center mb-6">
+                    <div class="text-3xl font-bold text-purple-400">꾸무즈</div>
+                    <div class="text-sm text-gray-400 ml-3">COOMOOZ</div>
+                </div>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    아이들의 독서 습관 형성을 위한 최고의 파트너, 꾸무즈와 함께 독서의 즐거움을 경험하세요.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                        <i class="fab fa-kakao"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">서비스</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">제품 소개</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">독서 챌린지</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">체험 후기</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">교육기관 도입</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">고객지원</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">자주 묻는 질문</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">1:1 문의</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">고객센터</a></li>
+                    <li class="pt-2">
+                        <div class="text-purple-400 font-semibold">1588-1234</div>
+                        <div class="text-sm text-gray-400">평일 09:00 - 18:00</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-12 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm">
+                    © 2024 꾸무즈(COOMOOZ). 모든 권리 보유.
+                </div>
+                <div class="flex space-x-6 text-sm text-gray-400 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-purple-400 transition-colors">개인정보처리방침</a>
+                    <a href="#" class="hover:text-purple-400 transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-purple-400 transition-colors">사업자정보</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
