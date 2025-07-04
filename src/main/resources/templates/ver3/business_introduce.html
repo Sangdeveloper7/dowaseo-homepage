@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 - 사업 소개</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #8000FF;
+            --primary-red: #FF0808;
+            --green: #6FE175;
+            --blue: #398DE1;
+            --purple: #9162F3;
+            --pink: #FE5290;
+            --yellow: #FFC107;
+            --light-blue: #43A3FF;
+            --hot-pink: #FF538D;
+            --magenta: #DA00FF;
+            --light-purple: #A78BFA;
+            --dark-purple: #7C3AED;
+            --light-pink: #FFD9E8;
+            --blue-light: #C4E1FF;
+            --purple-light: #DBC9FF;
+        }
+
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--blue-light) 50%, var(--purple-light) 100%);
+            min-height: 100vh;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .business-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .icon-gradient-1 {
+            background: linear-gradient(135deg, var(--primary-purple), var(--purple));
+        }
+
+        .icon-gradient-2 {
+            background: linear-gradient(135deg, var(--primary-red), var(--pink));
+        }
+
+        .icon-gradient-3 {
+            background: linear-gradient(135deg, var(--blue), var(--light-blue));
+        }
+
+        .icon-gradient-4 {
+            background: linear-gradient(135deg, var(--green), var(--yellow));
+        }
+
+        .feature-item {
+            position: relative;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary-purple);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-left-color: var(--primary-red);
+            transform: translateX(8px);
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(128, 0, 255, 0.1), rgba(255, 8, 8, 0.1));
+            border: 2px solid rgba(128, 0, 255, 0.2);
+        }
+
+        .facility-image {
+            background: linear-gradient(135deg, var(--light-blue), var(--purple-light));
+            height: 200px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .partnership-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+            border: 1px solid rgba(128, 0, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .tech-stack-item:hover {
+            border-color: var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+
+            .card-hover:hover,
+            .feature-item:hover,
+            .tech-stack-item:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="bg-white bg-opacity-90 backdrop-filter backdrop-blur-lg shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+            <div class="flex items-center">
+                <div class="text-3xl font-bold gradient-text">COOMOOZ</div>
+                <div class="ml-2 text-lg text-gray-600">꾸무즈</div>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-purple-600 font-medium">홈</a>
+                <a href="#" class="text-gray-700 hover:text-purple-600 font-medium">회사소개</a>
+                <a href="#" class="text-purple-600 font-semibold border-b-2 border-purple-600">사업소개</a>
+                <a href="#" class="text-gray-700 hover:text-purple-600 font-medium">후기</a>
+                <a href="#" class="text-gray-700 hover:text-purple-600 font-medium">공지사항</a>
+                <a href="#" class="text-gray-700 hover:text-purple-600 font-medium">고객센터</a>
+            </nav>
+            <div class="flex space-x-2">
+                <button class="px-4 py-2 text-purple-600 border border-purple-600 rounded-lg hover:bg-purple-50">KOR</button>
+                <button class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50">ENG</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Hero Section -->
+    <section class="text-center mb-16">
+        <h1 class="text-5xl font-bold gradient-text mb-6">사업 소개</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            꾸무즈는 혁신적인 독서 교육 기술을 기반으로 다양한 사업 영역에서
+            아이들의 학습 경험을 향상시키는 솔루션을 제공합니다.
+        </p>
+    </section>
+
+    <!-- Business Overview -->
+    <section class="mb-20">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="business-card rounded-2xl p-8 card-hover text-center">
+                <div class="icon-gradient-1 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-book-open text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">독서 교육</h3>
+                <p class="text-gray-600 text-sm">AI 기반 맞춤형 독서 교육 솔루션</p>
+            </div>
+
+            <div class="business-card rounded-2xl p-8 card-hover text-center">
+                <div class="icon-gradient-2 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-cogs text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">기술 개발</h3>
+                <p class="text-gray-600 text-sm">교육 기술 연구개발 및 플랫폼 구축</p>
+            </div>
+
+            <div class="business-card rounded-2xl p-8 card-hover text-center">
+                <div class="icon-gradient-3 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-handshake text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">파트너십</h3>
+                <p class="text-gray-600 text-sm">교육기관 및 기업과의 전략적 협력</p>
+            </div>
+
+            <div class="business-card rounded-2xl p-8 card-hover text-center">
+                <div class="icon-gradient-4 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-industry text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">생산 시설</h3>
+                <p class="text-gray-600 text-sm">스마트 제조 시스템 및 품질 관리</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reading Education Business -->
+    <section class="mb-20">
+        <div class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg rounded-3xl p-12">
+            <div class="flex items-center mb-8">
+                <div class="icon-gradient-1 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-book-open text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text">독서 교육 사업</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">AI 기반 맞춤형 독서 솔루션</h3>
+                    <div class="space-y-4">
+                        <div class="feature-item">
+                            <h4 class="font-semibold text-lg mb-2">
+                                <i class="fas fa-child text-purple-600 mr-2"></i>
+                                연령별 맞춤 콘텐츠
+                            </h4>
+                            <p class="text-gray-600">3세부터 13세까지 아이의 발달 단계에 맞는 독서 콘텐츠 제공</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4 class="font-semibold text-lg mb-2">
+                                <i class="fas fa-gamepad text-red-600 mr-2"></i>
+                                게임화 학습
+                            </h4>
+                            <p class="text-gray-600">재미있는 퀴즈와 인터랙티브 요소로 능동적인 독서 참여 유도</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4 class="font-semibold text-lg mb-2">
+                                <i class="fas fa-chart-line text-blue-600 mr-2"></i>
+                                학습 진도 추적
+                            </h4>
+                            <p class="text-gray-600">실시간 학습 분석을 통한 개인별 맞춤 학습 경로 제시</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="stats-card rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text mb-2">15,000+</div>
+                        <div class="text-gray-600">등록 학생 수</div>
+                    </div>
+                    <div class="stats-card rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text mb-2">500+</div>
+                        <div class="text-gray-600">도서 콘텐츠</div>
+                    </div>
+                    <div class="stats-card rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text mb-2">98%</div>
+                        <div class="text-gray-600">학습 완료율</div>
+                    </div>
+                    <div class="stats-card rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text mb-2">4.9</div>
+                        <div class="text-gray-600">만족도 점수</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Development -->
+    <section class="mb-20">
+        <div class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg rounded-3xl p-12">
+            <div class="flex items-center mb-8">
+                <div class="icon-gradient-2 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-cogs text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text">기술 개발 사업</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                <div class="text-center">
+                    <div class="facility-image mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">AI 엔진</h3>
+                    <p class="text-gray-600">자연어 처리 및 학습 패턴 분석을 통한 지능형 교육 시스템</p>
+                </div>
+                <div class="text-center">
+                    <div class="facility-image mb-4">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">앱 플랫폼</h3>
+                    <p class="text-gray-600">크로스 플랫폼 모바일 앱 및 웹 서비스 개발</p>
+                </div>
+                <div class="text-center">
+                    <div class="facility-image mb-4">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">클라우드 시스템</h3>
+                    <p class="text-gray-600">안전하고 확장 가능한 클라우드 인프라 구축</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-4 gap-4">
+                <div class="tech-stack-item rounded-lg p-4 text-center">
+                    <i class="fas fa-code text-2xl text-purple-600 mb-2"></i>
+                    <div class="font-semibold">Frontend</div>
+                    <div class="text-sm text-gray-600">React, Vue.js</div>
+                </div>
+                <div class="tech-stack-item rounded-lg p-4 text-center">
+                    <i class="fas fa-server text-2xl text-red-600 mb-2"></i>
+                    <div class="font-semibold">Backend</div>
+                    <div class="text-sm text-gray-600">Node.js, Python</div>
+                </div>
+                <div class="tech-stack-item rounded-lg p-4 text-center">
+                    <i class="fas fa-database text-2xl text-blue-600 mb-2"></i>
+                    <div class="font-semibold">Database</div>
+                    <div class="text-sm text-gray-600">MongoDB, PostgreSQL</div>
+                </div>
+                <div class="tech-stack-item rounded-lg p-4 text-center">
+                    <i class="fas fa-robot text-2xl text-green-600 mb-2"></i>
+                    <div class="font-semibold">AI/ML</div>
+                    <div class="text-sm text-gray-600">TensorFlow, PyTorch</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Business -->
+    <section class="mb-20">
+        <div class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg rounded-3xl p-12">
+            <div class="flex items-center mb-8">
+                <div class="icon-gradient-3 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-handshake text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text">파트너십 사업</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl">
+                    <i class="fas fa-school partnership-icon text-blue-600"></i>
+                    <h3 class="text-xl font-bold mb-4">교육기관 협력</h3>
+                    <p class="text-gray-600 mb-4">전국 250개 초등학교 및 유치원과 파트너십 체결</p>
+                    <div class="text-sm text-gray-500">
+                        <div>• 맞춤형 교육 프로그램 제공</div>
+                        <div>• 교사 연수 및 지원</div>
+                        <div>• 학습 성과 분석 리포트</div>
+                    </div>
+                </div>
+
+                <div class="text-center p-8 bg-gradient-to-br from-pink-50 to-red-50 rounded-2xl">
+                    <i class="fas fa-building partnership-icon text-red-600"></i>
+                    <h3 class="text-xl font-bold mb-4">기업 파트너</h3>
+                    <p class="text-gray-600 mb-4">교육 콘텐츠 및 기술 개발 협력사</p>
+                    <div class="text-sm text-gray-500">
+                        <div>• 출판사 콘텐츠 라이선스</div>
+                        <div>• 기술 공동 개발</div>
+                        <div>• 해외 진출 파트너십</div>
+                    </div>
+                </div>
+
+                <div class="text-center p-8 bg-gradient-to-br from-green-50 to-yellow-50 rounded-2xl">
+                    <i class="fas fa-globe partnership-icon text-green-600"></i>
+                    <h3 class="text-xl font-bold mb-4">글로벌 네트워크</h3>
+                    <p class="text-gray-600 mb-4">아시아 5개국 교육 시장 진출</p>
+                    <div class="text-sm text-gray-500">
+                        <div>• 현지화 콘텐츠 개발</div>
+                        <div>• 유통 파트너십</div>
+                        <div>• 기술 지원 서비스</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing Facilities -->
+    <section class="mb-20">
+        <div class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg rounded-3xl p-12">
+            <div class="flex items-center mb-8">
+                <div class="icon-gradient-4 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-industry text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text">생산 시설</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">스마트 제조 시스템</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">위치 및 규모</h4>
+                                <p class="text-gray-600">경기도 수원시 영통구 소재 3,000㎡ 스마트 팩토리</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-certificate text-red-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">품질 인증</h4>
+                                <p class="text-gray-600">ISO 9001, KC 인증, CE 마킹 획득</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-cog text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">생산 능력</h4>
+                                <p class="text-gray-600">월 10,000대 독서 기기 생산 가능</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-purple-100 to-blue-100 rounded-xl p-6 text-center">
+                        <i class="fas fa-users text-3xl text-purple-600 mb-4"></i>
+                        <div class="text-2xl font-bold text-purple-700 mb-2">45명</div>
+                        <div class="text-gray-600">전체 직원</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-100 to-pink-100 rounded-xl p-6 text-center">
+                        <i class="fas fa-user-tie text-3xl text-red-600 mb-4"></i>
+                        <div class="text-2xl font-bold text-red-700 mb-2">12명</div>
+                        <div class="text-gray-600">R&D 인력</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-100 to-yellow-100 rounded-xl p-6 text-center">
+                        <i class="fas fa-tools text-3xl text-green-600 mb-4"></i>
+                        <div class="text-2xl font-bold text-green-700 mb-2">15대</div>
+                        <div class="text-gray-600">생산 설비</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-100 to-cyan-100 rounded-xl p-6 text-center">
+                        <i class="fas fa-award text-3xl text-blue-600 mb-4"></i>
+                        <div class="text-2xl font-bold text-blue-700 mb-2">99.5%</div>
+                        <div class="text-gray-600">품질 수준</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Vision -->
+    <section class="mb-16">
+        <div class="bg-gradient-to-r from-purple-600 to-red-600 rounded-3xl p-12 text-white text-center">
+            <h2 class="text-3xl font-bold mb-6">미래 비전</h2>
+            <p class="text-xl mb-8 opacity-90">
+                꾸무즈는 전 세계 아이들이 책을 사랑하게 만드는 글로벌 교육 기술 리더가 되겠습니다.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <i class="fas fa-rocket text-4xl mb-4 opacity-90"></i>
+                    <h3 class="text-xl font-bold mb-2">혁신 기술</h3>
+                    <p class="opacity-80">AI와 AR/VR을 활용한 차세대 교육 솔루션 개발</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-globe-asia text-4xl mb-4 opacity-90"></i>
+                    <h3 class="text-xl font-bold mb-2">글로벌 확장</h3>
+                    <p class="opacity-80">2025년까지 아시아 태평양 10개국 진출 목표</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-heart text-4xl mb-4 opacity-90"></i>
+                    <h3 class="text-xl font-bold mb-2">사회적 가치</h3>
+                    <p class="opacity-80">모든 아이들이 평등한 교육 기회를 누릴 수 있도록</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="text-2xl font-bold mb-4">COOMOOZ</div>
+                <p class="text-gray-400 mb-4">아이들의 독서 습관 형성을 위한 최고의 파트너</p>
+                <div class="flex space-x-4">
+                    <i class="fab fa-facebook text-xl text-gray-400 hover:text-white cursor-pointer"></i>
+                    <i class="fab fa-instagram text-xl text-gray-400 hover:text-white cursor-pointer"></i>
+                    <i class="fab fa-youtube text-xl text-gray-400 hover:text-white cursor-pointer"></i>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">사업 분야</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li>독서 교육 사업</li>
+                    <li>기술 개발 사업</li>
+                    <li>파트너십 사업</li>
+                    <li>생산 시설</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">고객 지원</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li>고객센터</li>
+                    <li>기술 지원</li>
+                    <li>파트너 문의</li>
+                    <li>투자 문의</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">연락처</h4>
+                <div class="space-y-2 text-gray-400">
+                    <div><i class="fas fa-phone mr-2"></i>1588-2024</div>
+                    <div><i class="fas fa-envelope mr-2"></i>info@coomooz.com</div>
+                    <div><i class="fas fa-map-marker-alt mr-2"></i>경기도 수원시 영통구 광교로 123</div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 꾸무즈(COOMOOZ). All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

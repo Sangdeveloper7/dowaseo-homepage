@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 - 회사 소개</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 100%);
+            border-radius: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0.375rem;
+            top: 1.5rem;
+            width: 0.25rem;
+            height: calc(100% + 1rem);
+            background: linear-gradient(180deg, #DBC9FF 0%, #FFD9E8 100%);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, #FFD9E8 0%, #C4E1FF 50%, #DBC9FF 100%);
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, #C4E1FF 0%, #DBC9FF 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .location-pin {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8000FF 0%, #FF0808 100%);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            margin: 2rem auto;
+        }
+
+        .location-pin::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="gradient-bg shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                    <i class="fas fa-book-open text-2xl" style="color: #8000FF;"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white">꾸무즈</h1>
+                    <p class="text-sm text-white opacity-90">COOMOOZ</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">홈</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors font-semibold">회사 소개</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">사업 소개</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">후기</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">공지사항</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">고객센터</a>
+            </nav>
+            <button class="md:hidden text-white">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+    <div class="container mx-auto px-6 text-center">
+        <h1 class="text-5xl font-bold gradient-text mb-6 animate-fade-in">회사 소개</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto animate-fade-in">
+            꾸무즈는 아이들의 독서 습관 형성을 통해 더 나은 미래를 만들어가는 교육 기술 전문 기업입니다.
+        </p>
+    </div>
+</section>
+
+<!-- CEO Message -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">대표 인사말</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-12 card-hover">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 mx-auto md:mx-0 mb-6 flex items-center justify-center">
+                            <i class="fas fa-user text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 text-center md:text-left">김상현</h3>
+                        <p class="text-lg text-gray-600 text-center md:text-left">대표이사</p>
+                    </div>
+                    <div>
+                        <blockquote class="text-lg text-gray-700 leading-relaxed">
+                            "꾸무즈는 단순한 제품을 넘어, 아이들의 미래를 바꾸는 혁신입니다.
+                            독서는 모든 학습의 기초이며, 창의성과 사고력의 원동력입니다.
+                            저희는 기술과 교육의 만남을 통해 아이들이 자연스럽게 책을 사랑하게 되는
+                            환경을 만들고 있습니다. 꾸무즈와 함께 아이들의 밝은 미래를 그려나가겠습니다."
+                        </blockquote>
+                        <div class="mt-6">
+                            <div class="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company History -->
+<section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="container mx-auto px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">회사 연혁</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto rounded-full"></div>
+                <p class="text-lg text-gray-600 mt-6">꾸무즈의 성장과 발전 과정을 소개합니다.</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="timeline-item">
+                    <div class="bg-white rounded-2xl p-8 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">2024년</h3>
+                            <span class="px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-full text-sm font-semibold">현재</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-star text-yellow-500 mt-1"></i>
+                                <span>독서 챌린지 플랫폼 정식 출시</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-award text-blue-500 mt-1"></i>
+                                <span>교육부 인증 획득</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-users text-green-500 mt-1"></i>
+                                <span>월 활성 사용자 10만 명 달성</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="bg-white rounded-2xl p-8 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">2023년</h3>
+                            <span class="px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 rounded-full text-sm font-semibold">확장</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-rocket text-red-500 mt-1"></i>
+                                <span>시리즈 A 투자 유치 (50억원)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-building text-purple-500 mt-1"></i>
+                                <span>본사 확장 이전</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-handshake text-green-500 mt-1"></i>
+                                <span>전국 교육청과 업무협약 체결</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="bg-white rounded-2xl p-8 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">2022년</h3>
+                            <span class="px-4 py-2 bg-gradient-to-r from-green-100 to-blue-100 text-green-700 rounded-full text-sm font-semibold">성장</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-mobile-alt text-blue-500 mt-1"></i>
+                                <span>모바일 앱 정식 출시</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-trophy text-gold-500 mt-1"></i>
+                                <span>K-ICT 창업 경진대회 대상 수상</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-users text-purple-500 mt-1"></i>
+                                <span>직원 수 50명 돌파</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="bg-white rounded-2xl p-8 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">2021년</h3>
+                            <span class="px-4 py-2 bg-gradient-to-r from-yellow-100 to-orange-100 text-orange-700 rounded-full text-sm font-semibold">창립</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-seedling text-green-500 mt-1"></i>
+                                <span>꾸무즈 법인 설립</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+                                <span>독서 교육 플랫폼 개발 시작</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fas fa-dollar-sign text-green-500 mt-1"></i>
+                                <span>엔젤 투자 유치 (10억원)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Structure -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">조직도 & 팀 소개</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto rounded-full"></div>
+                <p class="text-lg text-gray-600 mt-6">전문성과 열정을 가진 팀원들이 함께합니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="team-card rounded-2xl p-8 text-center card-hover">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">경영진</h3>
+                    <p class="text-gray-600 mt-2">CEO, CTO, CFO</p>
+                    <p class="text-sm text-gray-500 mt-4">전략 수립 및 의사결정</p>
+                </div>
+
+                <div class="team-card rounded-2xl p-8 text-center card-hover">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-code text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">개발팀</h3>
+                    <p class="text-gray-600 mt-2">Frontend, Backend, AI</p>
+                    <p class="text-sm text-gray-500 mt-4">플랫폼 개발 및 기술 혁신</p>
+                </div>
+
+                <div class="team-card rounded-2xl p-8 text-center card-hover">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-green-500 to-blue-500 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">교육팀</h3>
+                    <p class="text-gray-600 mt-2">교육학, 아동심리학 전문가</p>
+                    <p class="text-sm text-gray-500 mt-4">콘텐츠 기획 및 교육과정 설계</p>
+                </div>
+
+                <div class="team-card rounded-2xl p-8 text-center card-hover">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-palette text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">디자인팀</h3>
+                    <p class="text-gray-600 mt-2">UI/UX, 그래픽 디자인</p>
+                    <p class="text-sm text-gray-500 mt-4">사용자 경험 및 시각 디자인</p>
+                </div>
+
+                <div class="team-card rounded-2xl p-8 text-center card-hover">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pink-500 to-red-500 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-bullhorn text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">마케팅팀</h3>
+                    <p class="text-gray-600 mt-2">브랜딩, 퍼포먼스 마케팅</p>
+                    <p class="text-sm text-gray-500 mt-4">브랜드 구축 및 고객 확보</p>
+                </div>
+
+                <div class="team-card rounded-2xl p-8 text-center card-hover">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-headset text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">고객지원팀</h3>
+                    <p class="text-gray-600 mt-2">고객 상담, 기술 지원</p>
+                    <p class="text-sm text-gray-500 mt-4">고객 만족 및 서비스 품질 관리</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="inline-flex items-center space-x-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl px-8 py-6">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-users text-2xl text-purple-600"></i>
+                        <span class="text-3xl font-bold text-gray-800">87</span>
+                        <span class="text-gray-600">명</span>
+                    </div>
+                    <div class="w-px h-8 bg-gray-300"></div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-chart-line text-2xl text-blue-600"></i>
+                        <span class="text-sm text-gray-600">평균 경력 5.2년</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Location -->
+<section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+    <div class="container mx-auto px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">찾아오시는 길</h2>
+                <div class="w-24 h-1 gradient-bg mx-auto rounded-full"></div>
+                <p class="text-lg text-gray-600 mt-6">꾸무즈 본사로 언제든지 방문해 주세요.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Map -->
+                <div class="map-container">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">오시는 길</h3>
+
+                        <!-- Simple Map Representation -->
+                        <div class="bg-white rounded-xl p-8 relative overflow-hidden" style="height: 300px;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100 opacity-50"></div>
+                            <div class="relative z-10">
+                                <!-- Location Pin -->
+                                <div class="location-pin"></div>
+                                <p class="text-lg font-semibold text-gray-800 mt-4">꾸무즈 본사</p>
+                                <p class="text-gray-600">서울시 강남구 테헤란로 123</p>
+                            </div>
+
+                            <!-- Simple Road Lines -->
+                            <div class="absolute top-1/2 left-0 w-full h-2 bg-gray-300 opacity-30"></div>
+                            <div class="absolute top-0 left-1/2 w-2 h-full bg-gray-300 opacity-30"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl p-8 card-hover">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">연락처 정보</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">주소</p>
+                                    <p class="text-gray-600">서울시 강남구 테헤란로 123, 꾸무즈빌딩 15층</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">대표전화</p>
+                                    <p class="text-gray-600">02-1234-5678</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-blue-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">이메일</p>
+                                    <p class="text-gray-600">contact@coomooz.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 card-hover">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">교통편</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-subway text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">지하철</p>
+                                    <p class="text-gray-600">2호선 역삼역 3번 출구 도보 5분</p>
+                                    <p class="text-gray-600">분당선 선릉역 1번 출구 도보 7분</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-bus text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">버스</p>
+                                    <p class="text-gray-600">146, 740, 341, 360번</p>
+                                    <p class="text-gray-600">역삼역 정류장 하차</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-car text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">자가용</p>
+                                    <p class="text-gray-600">지하 주차장 이용 가능</p>
+                                    <p class="text-gray-600">1시간 무료 주차</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="md:col-span-2">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-book-open text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">꾸무즈</h3>
+                        <p class="text-gray-400">COOMOOZ</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    아이들의 독서 습관 형성을 위한 혁신적인 교육 기술 기업으로,<br>
+                    더 나은 미래를 만들어가는 데 기여하고 있습니다.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                        <i class="fab fa-facebook text-white"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                        <i class="fab fa-twitter text-white"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gradient-to-br from-pink-500 to-red-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                        <i class="fab fa-instagram text-white"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-400 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                        <i class="fab fa-linkedin text-white"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">바로가기</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">홈</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">회사 소개</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">사업 소개</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">후기</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">공지사항</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-6">연락처</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li class="flex items-center space-x-2">
+                        <i class="fas fa-phone text-sm"></i>
+                        <span>02-1234-5678</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fas fa-envelope text-sm"></i>
+                        <span>contact@coomooz.com</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-map-marker-alt text-sm mt-1"></i>
+                        <span>서울시 강남구 테헤란로 123<br>꾸무즈빌딩 15층</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+            <p class="text-gray-400">© 2024 꾸무즈(COOMOOZ). All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
