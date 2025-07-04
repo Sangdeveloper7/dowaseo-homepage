@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 독서 챌린지</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .challenge-badge {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-indigo-600">꾸무즈</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-600 hover:text-indigo-600">홈</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600">제품</a>
+                <a href="#" class="text-indigo-600 font-medium">챌린지</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600">후기</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600">Q&A</a>
+            </nav>
+            <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
+                챌린지 참여하기
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="challenge-badge inline-block px-4 py-2 rounded-full text-sm font-medium mb-6">
+            🏆 매일 인증하고 최대 20% 페이백!
+        </div>
+        <h2 class="text-5xl font-bold mb-6">꾸무즈 독서 챌린지</h2>
+        <p class="text-xl mb-8 max-w-3xl mx-auto">
+            아이의 독서 습관을 형성하고 구매 금액까지 돌려받는 특별한 기회!<br>
+            30일, 60일 챌린지로 꾸준한 독서 습관을 만들어보세요.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 text-lg">
+                30일 챌린지 시작
+            </button>
+            <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 text-lg">
+                60일 챌린지 시작
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Challenge Overview -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">챌린지 프로그램</h3>
+            <p class="text-lg text-gray-600">아이의 수준과 목표에 맞는 챌린지를 선택하세요</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- 30일 챌린지 -->
+            <div class="card-hover bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl border border-blue-200">
+                <div class="flex items-center justify-between mb-6">
+                    <h4 class="text-2xl font-bold text-indigo-800">30일 챌린지</h4>
+                    <div class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">입문자 추천</div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-blue-500 mr-3"></i>
+                        <span class="text-gray-700">매일 10분 이상 독서 인증</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-percentage text-blue-500 mr-3"></i>
+                        <span class="text-gray-700">75% 달성 시 10% 페이백</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-gift text-blue-500 mr-3"></i>
+                        <span class="text-gray-700">100% 달성 시 15% 페이백</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-users text-blue-500 mr-3"></i>
+                        <span class="text-gray-700">현재 1,247명 참여 중</span>
+                    </div>
+                </div>
+                <button class="w-full mt-6 bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600">
+                    30일 챌린지 참여하기
+                </button>
+            </div>
+
+            <!-- 60일 챌린지 -->
+            <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-100 p-8 rounded-2xl border border-purple-200">
+                <div class="flex items-center justify-between mb-6">
+                    <h4 class="text-2xl font-bold text-purple-800">60일 챌린지</h4>
+                    <div class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">최대 혜택</div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-purple-500 mr-3"></i>
+                        <span class="text-gray-700">매일 15분 이상 독서 인증</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-percentage text-purple-500 mr-3"></i>
+                        <span class="text-gray-700">75% 달성 시 15% 페이백</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-gift text-purple-500 mr-3"></i>
+                        <span class="text-gray-700">100% 달성 시 20% 페이백</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-users text-purple-500 mr-3"></i>
+                        <span class="text-gray-700">현재 892명 참여 중</span>
+                    </div>
+                </div>
+                <button class="w-full mt-6 bg-purple-500 text-white py-3 rounded-lg font-semibold hover:bg-purple-600">
+                    60일 챌린지 참여하기
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 실시간 참여 현황 -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">실시간 참여 현황</h3>
+            <p class="text-lg text-gray-600">지금 이 순간도 많은 가족들이 독서 습관을 만들어가고 있어요</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                <div class="text-3xl font-bold text-blue-500 mb-2">2,139</div>
+                <div class="text-gray-600">총 참여자 수</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                <div class="text-3xl font-bold text-green-500 mb-2">87%</div>
+                <div class="text-gray-600">평균 달성률</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                <div class="text-3xl font-bold text-purple-500 mb-2">1,247</div>
+                <div class="text-gray-600">성공 완주자</div>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+            <h4 class="text-xl font-bold mb-6">일별 인증 현황</h4>
+            <canvas id="challengeChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- 인증 방법 -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">간편한 인증 방법</h3>
+            <p class="text-lg text-gray-600">4단계로 완성되는 초간단 인증 시스템</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-comments text-blue-500 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">1. 오픈채팅방 참여</h4>
+                <p class="text-gray-600">구매 완료 후 받은 초대 링크로 카카오톡 오픈채팅방에 참여</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-camera text-green-500 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">2. 독서 인증샷 촬영</h4>
+                <p class="text-gray-600">아이가 꾸무즈로 독서하는 모습을 촬영 (얼굴 노출 없어도 OK)</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-purple-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-upload text-purple-500 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">3. 사진 업로드</h4>
+                <p class="text-gray-600">촬영한 사진을 오픈채팅방에 업로드하고 간단한 코멘트 작성</p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-indigo-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-check-circle text-indigo-500 text-2xl"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">4. 자동 인증 완료</h4>
+                <p class="text-gray-600">업로드한 사진이 자동 인식되어 챌린지 달력에 실시간 반영</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <button class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-lg">
+                <i class="fab fa-kickstarter-k mr-2"></i>
+                오픈채팅방 참여하기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- 성공 후기 -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">챌린지 성공 후기</h3>
+            <p class="text-lg text-gray-600">실제 참여한 가족들의 생생한 경험담</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-blue-500"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold">김**님</div>
+                        <div class="text-sm text-gray-500">60일 챌린지 완주</div>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4">"처음에는 꾸준히 할 수 있을까 걱정했는데, 카카오톡 오픈채팅방에서 다른 부모님들과 인증하면서 동기부여가 됐어요. 아이가 상상력이 풍부해지고 어휘력도 늘었어요."</p>
+                <div class="flex items-center text-yellow-500">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ml-2 text-gray-600">5.0</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-green-500"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold">박**님</div>
+                        <div class="text-sm text-gray-500">30일 챌린지 완주</div>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4">"30일 챌린지를 시작하고 아이가 책을 읽는 습관이 생겼어요. 페이백도 받고 일석이조였습니다. 매일 사진 올리는 것도 재미있고, 다른 부모님들의 노하우도 알 수 있어 좋았습니다."</p>
+                <div class="flex items-center text-yellow-500">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ml-2 text-gray-600">5.0</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-purple-500"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold">최**님</div>
+                        <div class="text-sm text-gray-500">60일 챌린지 진행 중</div>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4">"챌린지로 독서 습관을 만들어주고 싶어서 시작했는데, 아이가 정말 좋아해요. 오픈채팅방에서 다른 부모님들과 교류하며 힘이 많이 됩니다. 100% 달성해서 페이백도 받을 예정이에요!"</p>
+                <div class="flex items-center text-yellow-500">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ml-2 text-gray-600">5.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">자주 묻는 질문</h3>
+            <p class="text-lg text-gray-600">챌린지 참여 전 궁금한 점들을 확인해보세요</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-6">
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h4 class="font-semibold text-lg mb-2">챌린지는 언제부터 시작할 수 있나요?</h4>
+                <p class="text-gray-600">꾸무즈 제품 구매 후 언제든지 시작할 수 있습니다. 구매 완료 후 받은 초대 링크로 오픈채팅방에 참여하시면 바로 챌린지를 시작할 수 있어요.</p>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h4 class="font-semibold text-lg mb-2">인증은 매일 해야 하나요?</h4>
+                <p class="text-gray-600">네, 매일 인증이 필요합니다. 하루라도 빠지면 해당 날짜는 미달성으로 처리되지만, 전체 달성률이 75% 이상이면 페이백 혜택을 받을 수 있습니다.</p>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h4 class="font-semibold text-lg mb-2">페이백은 언제 받을 수 있나요?</h4>
+                <p class="text-gray-600">챌린지 종료 후 7일 이내에 달성률이 확정되며, 페이백 금액은 등록하신 계좌로 자동 입금됩니다.</p>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h4 class="font-semibold text-lg mb-2">중간에 포기하면 어떻게 되나요?</h4>
+                <p class="text-gray-600">챌린지는 언제든지 포기할 수 있습니다. 다만 75% 미만 달성 시에는 페이백 혜택을 받을 수 없으며, 재참여는 30일 후에 가능합니다.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="gradient-bg py-16 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h3 class="text-3xl font-bold mb-6">지금 바로 챌린지에 참여하세요!</h3>
+        <p class="text-xl mb-8">아이의 독서 습관을 형성하고 최대 20% 페이백까지 받는 특별한 기회</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 text-lg">
+                <i class="fas fa-calendar-alt mr-2"></i>
+                30일 챌린지 시작하기
+            </button>
+            <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 text-lg">
+                <i class="fas fa-trophy mr-2"></i>
+                60일 챌린지 시작하기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-xl font-bold mb-4">꾸무즈</h4>
+                <p class="text-gray-400 mb-4">아이들의 독서 습관 형성을 위한 최고의 파트너</p>
+                <div class="flex space-x-4">
+                    <i class="fab fa-facebook text-gray-400 hover:text-white cursor-pointer"></i>
+                    <i class="fab fa-instagram text-gray-400 hover:text-white cursor-pointer"></i>
+                    <i class="fab fa-youtube text-gray-400 hover:text-white cursor-pointer"></i>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="font-semibold mb-4">제품</h5>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">꾸무즈 주니어</a></li>
+                    <li><a href="#" class="hover:text-white">꾸무즈 스탠다드</a></li>
+                    <li><a href="#" class="hover:text-white">꾸무즈 프리미엄</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-semibold mb-4">지원</h5>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">고객센터</a></li>
+                    <li><a href="#" class="hover:text-white">사용 가이드</a></li>
+                    <li><a href="#" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-semibold mb-4">고객센터</h5>
+                <div class="text-gray-400">
+                    <p class="mb-2">📞 1588-XXXX</p>
+                    <p class="mb-2">⏰ 평일 09:00 ~ 18:00</p>
+                    <p>📧 support@coomooz.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 꾸무즈(coomooz). 모든 권리 보유.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Chart.js 설정
+    const ctx = document.getElementById('challengeChart').getContext('2d');
+    const challengeChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['1일', '2일', '3일', '4일', '5일', '6일', '7일', '8일', '9일', '10일'],
+            datasets: [{
+                label: '30일 챌린지',
+                data: [145, 189, 234, 287, 321, 356, 398, 445, 489, 523],
+                borderColor: 'rgb(59, 130, 246)',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4
+            }, {
+                label: '60일 챌린지',
+                data: [98, 134, 167, 203, 245, 278, 312, 348, 389, 425],
+                borderColor: 'rgb(147, 51, 234)',
+                backgroundColor: 'rgba(147, 51, 234, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: '최근 10일간 일별 인증 현황'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: '인증 건수'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: '일자'
+                    }
+                }
+            }
+        }
+    });
+
+    // 동적 카운터 효과
+    function animateCounter(element, target) {
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current).toLocaleString();
+        }, 30);
+    }
+
+    // 스크롤 시 카운터 애니메이션 실행
+    const observerOptions = {
+        threshold: 0.5
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('[data-count]');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    animateCounter(counter, target);
+                });
+            }
+        });
+    }, observerOptions);
+
+    // 실시간 현황 섹션 관찰
+    const statsSection = document.querySelector('.grid.md\\:grid-cols-3');
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+</script>
+</body>
+</html>
