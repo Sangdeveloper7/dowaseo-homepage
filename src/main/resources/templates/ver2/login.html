@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 로그인</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .kakao-btn {
+            background-color: #FEE500;
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+        .kakao-btn:hover {
+            background-color: #FDD835;
+            transform: translateY(-2px);
+        }
+        .input-focus:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- 헤더 네비게이션 -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="homepage.html" class="text-2xl font-bold text-gray-800">coomooz</a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="homepage.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">홈</a>
+                <a href="productpage.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">제품판매</a>
+                <a href="challenge.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">챌린지</a>
+                <a href="qnapage.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">QNA</a>
+                <a href="reviewpage.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">체험후기</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="login.html" class="text-indigo-600 hover:text-indigo-800 font-medium">로그인</a>
+                <a href="#" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors">회원가입</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-gray-700 hover:text-indigo-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+            <a href="homepage.html" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">홈</a>
+            <a href="productpage.html" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">제품판매</a>
+            <a href="challenge.html" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">챌린지</a>
+            <a href="qnapage.html" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">QNA</a>
+            <a href="reviewpage.html" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">체험후기</a>
+            <a href="login.html" class="block px-3 py-2 text-indigo-600 font-medium">로그인</a>
+            <a href="#" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">회원가입</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 메인 컨테이너 -->
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <!-- 로그인 헤더 -->
+        <div class="text-center">
+            <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+                꾸무즈에 로그인
+            </h2>
+            <p class="mt-2 text-sm text-gray-600">
+                아이들의 독서 여정을 함께 시작하세요
+            </p>
+        </div>
+
+        <!-- 로그인 폼 -->
+        <div class="bg-white rounded-xl shadow-lg p-8 space-y-6">
+            <form class="space-y-6" action="#" method="POST">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                        이메일 주소
+                    </label>
+                    <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none input-focus transition-all"
+                            placeholder="이메일을 입력하세요"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                        비밀번호
+                    </label>
+                    <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none input-focus transition-all"
+                            placeholder="비밀번호를 입력하세요"
+                    >
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input
+                                id="remember-me"
+                                name="remember-me"
+                                type="checkbox"
+                                class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                        >
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">
+                            로그인 상태 유지
+                        </label>
+                    </div>
+                    <a href="#" class="text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+                        비밀번호 찾기
+                    </a>
+                </div>
+
+                <button
+                        type="submit"
+                        class="w-full py-3 px-4 btn-primary text-white font-medium rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                >
+                    로그인
+                </button>
+            </form>
+
+            <!-- 구분선 -->
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-300"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-white text-gray-500">또는</span>
+                </div>
+            </div>
+
+            <!-- 카카오톡 로그인 -->
+            <button
+                    type="button"
+                    onclick="loginWithKakao()"
+                    class="w-full py-3 px-4 kakao-btn font-medium rounded-lg flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500"
+            >
+                <i class="fas fa-comment text-xl"></i>
+                <span>카카오톡으로 로그인</span>
+            </button>
+
+            <!-- 회원가입 링크 -->
+            <div class="text-center">
+                <p class="text-sm text-gray-600">
+                    아직 계정이 없으신가요?
+                    <a href="#" class="font-medium text-indigo-600 hover:text-indigo-800 ml-1">
+                        회원가입하기
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- 추가 정보 -->
+        <div class="text-center">
+            <p class="text-xs text-gray-500">
+                로그인 시 꾸무즈의
+                <a href="#" class="text-indigo-600 hover:text-indigo-800">이용약관</a>과
+                <a href="#" class="text-indigo-600 hover:text-indigo-800">개인정보처리방침</a>에 동의하게 됩니다.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- 푸터 -->
+<footer class="bg-gray-800 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <h3 class="text-2xl font-bold mb-4">coomooz</h3>
+                <p class="text-gray-300 mb-4">
+                    아이들의 독서 습관 형성을 위한 최고의 파트너, 꾸무즈와 함께 독서의 즐거움을 경험하세요.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">서비스</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="productpage.html" class="hover:text-white">제품 구매</a></li>
+                    <li><a href="challenge.html" class="hover:text-white">독서 챌린지</a></li>
+                    <li><a href="reviewpage.html" class="hover:text-white">체험 후기</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">고객지원</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="qnapage.html" class="hover:text-white">자주 묻는 질문</a></li>
+                    <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+                    <li><a href="#" class="hover:text-white">고객센터</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+            <p>&copy; 2023 꾸무즈(coomooz). 모든 권리 보유.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 모바일 메뉴 토글
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 카카오톡 로그인 함수 (실제 구현 시 카카오 SDK 필요)
+    function loginWithKakao() {
+        // 실제 카카오 로그인 구현 시 사용할 코드
+        alert('카카오톡 로그인 기능은 실제 서비스에서 구현됩니다.\n현재는 데모 버전입니다.');
+
+        // 실제 구현 예시 (카카오 SDK 로드 필요)
+        /*
+        Kakao.Auth.login({
+            success: function(response) {
+                console.log(response);
+                // 로그인 성공 시 처리
+                window.location.href = 'mypage.html';
+            },
+            fail: function(error) {
+                console.error(error);
+                alert('로그인에 실패했습니다.');
+            }
+        });
+        */
+    }
+
+    // 일반 로그인 폼 처리
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (email && password) {
+            // 실제 로그인 처리 로직
+            alert('로그인 성공! (데모 버전)');
+            window.location.href = 'mypage.html';
+        } else {
+            alert('이메일과 비밀번호를 모두 입력해주세요.');
+        }
+    });
+</script>
+</body>
+</html>

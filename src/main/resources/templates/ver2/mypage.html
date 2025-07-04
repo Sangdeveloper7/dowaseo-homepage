@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 내 정보</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 100%);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .btn-kakao {
+            background: #fee500;
+            color: #000;
+        }
+        .challenge-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<!-- 헤더 -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-gray-900">coomooz</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-blue-600">홈</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600">제품판매</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600">챌린지</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600">QNA</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600">체험후기</a>
+                <a href="#" class="text-blue-600 font-semibold">내 정보</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button class="btn-kakao px-4 py-2 rounded-full text-sm font-medium">
+                    <i class="fas fa-sign-out-alt mr-2"></i>로그아웃
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 메인 콘텐츠 -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- 프로필 섹션 -->
+    <div class="bg-white rounded-xl card-shadow p-6 mb-8">
+        <div class="flex items-center space-x-6">
+            <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-user text-white text-2xl"></i>
+            </div>
+            <div class="flex-1">
+                <h2 class="text-2xl font-bold text-gray-900">김민지님</h2>
+                <p class="text-gray-600">카카오톡으로 로그인</p>
+                <p class="text-sm text-gray-500">가입일: 2024년 3월 15일</p>
+            </div>
+            <button class="btn-primary text-white px-6 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                <i class="fas fa-edit mr-2"></i>프로필 수정
+            </button>
+        </div>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="stats-card rounded-xl p-6 text-center">
+            <i class="fas fa-book-open text-3xl text-orange-600 mb-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800">총 독서량</h3>
+            <p class="text-2xl font-bold text-gray-900">47권</p>
+        </div>
+        <div class="stats-card rounded-xl p-6 text-center">
+            <i class="fas fa-trophy text-3xl text-yellow-600 mb-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800">완료 챌린지</h3>
+            <p class="text-2xl font-bold text-gray-900">3개</p>
+        </div>
+        <div class="stats-card rounded-xl p-6 text-center">
+            <i class="fas fa-clock text-3xl text-blue-600 mb-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800">독서 시간</h3>
+            <p class="text-2xl font-bold text-gray-900">126시간</p>
+        </div>
+        <div class="stats-card rounded-xl p-6 text-center">
+            <i class="fas fa-coins text-3xl text-green-600 mb-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800">페이백 적립</h3>
+            <p class="text-2xl font-bold text-gray-900">32,000원</p>
+        </div>
+    </div>
+
+    <!-- 메인 콘텐츠 그리드 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- 왼쪽 영역 -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- 현재 진행 중인 챌린지 -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-medal text-yellow-500 mr-2"></i>현재 진행 중인 챌린지
+                </h3>
+                <div class="challenge-card rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-semibold text-gray-800">60일 독서 챌린지</h4>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">진행중</span>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>진행률</span>
+                            <span>42/60일 (70%)</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm text-gray-600">
+                            <p>남은 기간: 18일</p>
+                            <p>예상 페이백: 20% (31,800원)</p>
+                        </div>
+                        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg border border-blue-600 hover:bg-blue-50 transition-colors">
+                            챌린지 상세보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 최근 독서 활동 -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-history text-green-500 mr-2"></i>최근 독서 활동
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-12 h-16 bg-blue-200 rounded flex items-center justify-center">
+                            <i class="fas fa-book text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-900">어린왕자</h4>
+                            <p class="text-sm text-gray-600">2024년 6월 11일 • 25분 독서</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-green-600 font-semibold">완료</span>
+                            <p class="text-xs text-gray-500">인증 완료</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-12 h-16 bg-purple-200 rounded flex items-center justify-center">
+                            <i class="fas fa-book text-purple-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-900">해리포터와 마법사의 돌</h4>
+                            <p class="text-sm text-gray-600">2024년 6월 10일 • 30분 독서</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-green-600 font-semibold">완료</span>
+                            <p class="text-xs text-gray-500">인증 완료</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-12 h-16 bg-pink-200 rounded flex items-center justify-center">
+                            <i class="fas fa-book text-pink-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-900">곰돌이 푸</h4>
+                            <p class="text-sm text-gray-600">2024년 6월 9일 • 20분 독서</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-green-600 font-semibold">완료</span>
+                            <p class="text-xs text-gray-500">인증 완료</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full mt-4 text-blue-600 hover:text-blue-800 font-semibold">
+                    모든 독서 활동 보기 <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 오른쪽 영역 -->
+        <div class="space-y-8">
+            <!-- 내 정보 수정 -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-user-cog text-purple-500 mr-2"></i>내 정보 수정
+                </h3>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">이름</label>
+                        <input type="text" value="김민지" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">연락처</label>
+                        <input type="tel" value="010-1234-5678" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">자녀 나이</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option>7세</option>
+                            <option>8세</option>
+                            <option>9세</option>
+                            <option>10세</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                        정보 수정하기
+                    </button>
+                </form>
+            </div>
+
+            <!-- 구매 내역 -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-shopping-cart text-orange-500 mr-2"></i>구매 내역
+                </h3>
+                <div class="space-y-4">
+                    <div class="border-l-4 border-blue-500 pl-4 py-2">
+                        <h4 class="font-semibold text-gray-900">꾸무즈 스탠다드</h4>
+                        <p class="text-sm text-gray-600">2024년 3월 15일</p>
+                        <p class="text-lg font-bold text-blue-600">129,000원</p>
+                    </div>
+                    <div class="border-l-4 border-green-500 pl-4 py-2">
+                        <h4 class="font-semibold text-gray-900">추가 도서 팩</h4>
+                        <p class="text-sm text-gray-600">2024년 4월 20일</p>
+                        <p class="text-lg font-bold text-green-600">29,000원</p>
+                    </div>
+                </div>
+                <button class="w-full mt-4 text-blue-600 hover:text-blue-800 font-semibold">
+                    전체 구매 내역 보기 <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+
+            <!-- 페이백 내역 -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-wallet text-green-500 mr-2"></i>페이백 내역
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold text-gray-900">30일 챌린지 완료</p>
+                            <p class="text-sm text-gray-600">2024년 4월 14일</p>
+                        </div>
+                        <span class="text-green-600 font-bold">+19,350원</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold text-gray-900">60일 챌린지 완료</p>
+                            <p class="text-sm text-gray-600">2024년 5월 28일</p>
+                        </div>
+                        <span class="text-green-600 font-bold">+25,800원</span>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-gray-600">현재 적립 포인트</p>
+                    <p class="text-2xl font-bold text-blue-600">32,000원</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 푸터 -->
+<footer class="bg-gray-800 text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-lg font-semibold mb-4">coomooz</h3>
+                <p class="text-gray-400">아이들의 독서 습관 형성을 위한 최고의 파트너, 꾸무즈와 함께 독서의 즐거움을 경험하세요.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">서비스</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">제품소개</a></li>
+                    <li><a href="#" class="hover:text-white">독서챌린지</a></li>
+                    <li><a href="#" class="hover:text-white">체험후기</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">고객지원</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">자주묻는질문</a></li>
+                    <li><a href="#" class="hover:text-white">1:1문의</a></li>
+                    <li><a href="#" class="hover:text-white">고객센터</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">연락처</h4>
+                <p class="text-gray-400">
+                    고객센터: 1588-0000<br>
+                    평일 09:00 - 18:00<br>
+                    주말 및 공휴일 휴무
+                </p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 꾸무즈(coomooz). 모든 권리 보유.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 모바일 메뉴 토글
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    // 프로필 수정 모달
+    function editProfile() {
+        alert('프로필 수정 기능이 곧 구현될 예정입니다.');
+    }
+</script>
+</body>
+</html>

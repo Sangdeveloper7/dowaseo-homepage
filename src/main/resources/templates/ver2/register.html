@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 회원가입</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .kakao-yellow {
+            background-color: #FEE500;
+            color: #000000;
+        }
+        .kakao-yellow:hover {
+            background-color: #FDD800;
+        }
+        .coomooz-blue {
+            background-color: #4A90E2;
+        }
+        .coomooz-blue:hover {
+            background-color: #357ABD;
+        }
+        .coomooz-navy {
+            background-color: #2C3E50;
+        }
+        .step-active {
+            background-color: #4A90E2;
+            color: white;
+        }
+        .step-inactive {
+            background-color: #E5E7EB;
+            color: #6B7280;
+        }
+        .form-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Navigation -->
+<nav class="bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-blue-600">coomooz</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">홈</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">제품판매</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">챌린지</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">QNA</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">체험후기</a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-gray-500 hover:text-gray-900 text-sm font-medium">로그인</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="text-blue-600 hover:text-blue-700 text-sm font-medium">회원가입</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Header -->
+<div class="gradient-bg py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl font-bold text-white mb-4">꾸무즈 회원가입</h1>
+        <p class="text-xl text-blue-100">우리 아이만의 특별한 독서 여정을 시작해보세요</p>
+    </div>
+</div>
+
+<!-- Progress Steps -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex items-center justify-center space-x-8" id="progressSteps">
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full step-active flex items-center justify-center text-sm font-medium" id="step1">1</div>
+            <span class="ml-2 text-sm font-medium text-blue-600" id="stepText1">가입 방법 선택</span>
+        </div>
+        <div class="w-16 h-1 bg-gray-200"></div>
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full step-inactive flex items-center justify-center text-sm font-medium" id="step2">2</div>
+            <span class="ml-2 text-sm font-medium text-gray-500" id="stepText2">기본 정보 입력</span>
+        </div>
+        <div class="w-16 h-1 bg-gray-200"></div>
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full step-inactive flex items-center justify-center text-sm font-medium" id="step3">3</div>
+            <span class="ml-2 text-sm font-medium text-gray-500" id="stepText3">아이 정보 등록</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+
+        <!-- Step 1: 가입 방법 선택 -->
+        <div id="signupMethod" class="form-transition">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">가입 방법을 선택해주세요</h2>
+                <p class="text-gray-600">간편하게 카카오톡으로 가입하거나 직접 정보를 입력해 가입할 수 있습니다</p>
+            </div>
+
+            <div class="space-y-4 max-w-md mx-auto">
+                <!-- 카카오톡 가입 버튼 -->
+                <button onclick="selectSignupMethod('kakao')" class="w-full kakao-yellow hover:kakao-yellow py-4 px-6 rounded-lg flex items-center justify-center space-x-3 transition duration-200 font-medium">
+                    <i class="fab fa-kickstarter text-xl"></i>
+                    <span>카카오톡으로 간편 가입</span>
+                </button>
+
+                <div class="text-center py-2">
+                    <span class="text-gray-400">또는</span>
+                </div>
+
+                <!-- 일반 가입 버튼 -->
+                <button onclick="selectSignupMethod('normal')" class="w-full bg-white border-2 border-gray-300 hover:border-blue-500 py-4 px-6 rounded-lg flex items-center justify-center space-x-3 transition duration-200 font-medium text-gray-700">
+                    <i class="far fa-envelope text-xl"></i>
+                    <span>이메일로 가입하기</span>
+                </button>
+            </div>
+
+            <div class="mt-8 text-center">
+                <p class="text-sm text-gray-500">
+                    이미 계정이 있으신가요?
+                    <a href="#" class="text-blue-600 hover:text-blue-700 font-medium">로그인하기</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 2: 기본 정보 입력 -->
+        <div id="basicInfo" class="form-transition hidden">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">기본 정보를 입력해주세요</h2>
+                <p class="text-gray-600">꾸무즈 서비스 이용을 위한 기본 정보를 입력해주세요</p>
+            </div>
+
+            <form class="space-y-6" id="basicInfoForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">이름 *</label>
+                        <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="홍길동">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">이메일 *</label>
+                        <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="coomooz@example.com">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="passwordFields">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">비밀번호 *</label>
+                        <input type="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="8자 이상 입력해주세요">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">비밀번호 확인 *</label>
+                        <input type="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="비밀번호를 다시 입력해주세요">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">전화번호 *</label>
+                    <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="010-1234-5678">
+                </div>
+
+                <!-- 약관 동의 -->
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="agreeAll" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="agreeAll" class="ml-2 text-sm font-medium text-gray-900">전체 동의</label>
+                    </div>
+                    <div class="ml-6 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="terms" required class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="terms" class="ml-2 text-sm text-gray-700">[필수] 서비스 이용약관 동의</label>
+                            </div>
+                            <button type="button" class="text-sm text-blue-600 hover:text-blue-700">보기</button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="privacy" required class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="privacy" class="ml-2 text-sm text-gray-700">[필수] 개인정보 처리방침 동의</label>
+                            </div>
+                            <button type="button" class="text-sm text-blue-600 hover:text-blue-700">보기</button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="marketing" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="marketing" class="ml-2 text-sm text-gray-700">[선택] 마케팅 정보 수신 동의</label>
+                            </div>
+                            <button type="button" class="text-sm text-blue-600 hover:text-blue-700">보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button type="button" onclick="goToStep(1)" class="flex-1 py-3 px-6 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-200">이전</button>
+                    <button type="button" onclick="goToStep(3)" class="flex-1 coomooz-blue hover:coomooz-blue text-white py-3 px-6 rounded-lg transition duration-200">다음</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Step 3: 아이 정보 등록 -->
+        <div id="childInfo" class="form-transition hidden">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">우리 아이 정보를 등록해주세요</h2>
+                <p class="text-gray-600">아이에게 맞는 맞춤형 독서 콘텐츠 제공을 위해 필요한 정보입니다</p>
+            </div>
+
+            <form class="space-y-6" id="childInfoForm">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-child text-blue-600 mr-2"></i>
+                        첫 번째 아이 정보
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">아이 이름 *</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="아이 이름을 입력해주세요">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">생년월일 *</label>
+                            <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">현재 독서 수준 *</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition duration-200">
+                                <input type="radio" name="readingLevel" value="beginner" class="text-blue-600 focus:ring-blue-500">
+                                <div class="ml-3">
+                                    <div class="text-sm font-medium text-gray-900">초급</div>
+                                    <div class="text-xs text-gray-500">글자를 배우는 단계</div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition duration-200">
+                                <input type="radio" name="readingLevel" value="intermediate" class="text-blue-600 focus:ring-blue-500">
+                                <div class="ml-3">
+                                    <div class="text-sm font-medium text-gray-900">중급</div>
+                                    <div class="text-xs text-gray-500">간단한 책을 읽는 단계</div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition duration-200">
+                                <input type="radio" name="readingLevel" value="advanced" class="text-blue-600 focus:ring-blue-500">
+                                <div class="ml-3">
+                                    <div class="text-sm font-medium text-gray-900">고급</div>
+                                    <div class="text-xs text-gray-500">다양한 책을 읽는 단계</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">관심 분야 (복수 선택 가능)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" value="fairy-tale" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">동화</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="science" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">과학</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="history" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">역사</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="art" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">예술</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="nature" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">자연</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="adventure" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">모험</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="education" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">학습</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="etc" class="text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">기타</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 추가 아이 정보 -->
+                <div class="text-center">
+                    <button type="button" onclick="addChild()" class="text-blue-600 hover:text-blue-700 font-medium flex items-center justify-center space-x-2">
+                        <i class="fas fa-plus"></i>
+                        <span>아이 추가하기</span>
+                    </button>
+                </div>
+
+                <div id="additionalChildren"></div>
+
+                <div class="flex space-x-4">
+                    <button type="button" onclick="goToStep(2)" class="flex-1 py-3 px-6 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-200">이전</button>
+                    <button type="submit" class="flex-1 coomooz-blue hover:coomooz-blue text-white py-3 px-6 rounded-lg transition duration-200">회원가입 완료</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="coomooz-navy py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h3 class="text-2xl font-bold text-white mb-4">coomooz</h3>
+            <p class="text-blue-200 mb-8">아이들의 독서 습관 형성을 위한 최고의 파트너, 꾸무즈와 함께 독서의 즐거움을 경험하세요.</p>
+            <div class="text-blue-300 text-sm">
+                © 2023 꾸무즈(coomooz). 모든 권리 보유.
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    let currentStep = 1;
+    let signupType = '';
+    let childCount = 1;
+
+    function selectSignupMethod(type) {
+        signupType = type;
+        if (type === 'kakao') {
+            // 카카오 로그인 시 비밀번호 필드 숨기기
+            document.getElementById('passwordFields').style.display = 'none';
+        } else {
+            document.getElementById('passwordFields').style.display = 'grid';
+        }
+        goToStep(2);
+    }
+
+    function goToStep(step) {
+        // 현재 스텝 숨기기
+        const steps = ['signupMethod', 'basicInfo', 'childInfo'];
+        steps.forEach(stepId => {
+            document.getElementById(stepId).classList.add('hidden');
+        });
+
+        // 새로운 스텝 보이기
+        if (step === 1) {
+            document.getElementById('signupMethod').classList.remove('hidden');
+        } else if (step === 2) {
+            document.getElementById('basicInfo').classList.remove('hidden');
+        } else if (step === 3) {
+            document.getElementById('childInfo').classList.remove('hidden');
+        }
+
+        // 진행률 업데이트
+        updateProgress(step);
+        currentStep = step;
+    }
+
+    function updateProgress(step) {
+        for (let i = 1; i <= 3; i++) {
+            const stepElement = document.getElementById(`step${i}`);
+            const stepText = document.getElementById(`stepText${i}`);
+
+            if (i <= step) {
+                stepElement.className = 'w-10 h-10 rounded-full step-active flex items-center justify-center text-sm font-medium';
+                stepText.className = 'ml-2 text-sm font-medium text-blue-600';
+            } else {
+                stepElement.className = 'w-10 h-10 rounded-full step-inactive flex items-center justify-center text-sm font-medium';
+                stepText.className = 'ml-2 text-sm font-medium text-gray-500';
+            }
+        }
+    }
+
+    function addChild() {
+        childCount++;
+        const additionalChildrenDiv = document.getElementById('additionalChildren');
+
+        const childDiv = document.createElement('div');
+        childDiv.className = 'bg-gray-50 p-6 rounded-lg';
+        childDiv.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                        <i class="fas fa-child text-blue-600 mr-2"></i>
+                        ${childCount}번째 아이 정보
+                    </h3>
+                    <button type="button" onclick="removeChild(this)" class="text-red-600 hover:text-red-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">아이 이름 *</label>
+                        <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="아이 이름을 입력해주세요">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">생년월일 *</label>
+                        <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">현재 독서 수준 *</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition duration-200">
+                            <input type="radio" name="readingLevel${childCount}" value="beginner" class="text-blue-600 focus:ring-blue-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-medium text-gray-900">초급</div>
+                                <div class="text-xs text-gray-500">글자를 배우는 단계</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition duration-200">
+                            <input type="radio" name="readingLevel${childCount}" value="intermediate" class="text-blue-600 focus:ring-blue-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-medium text-gray-900">중급</div>
+                                <div class="text-xs text-gray-500">간단한 책을 읽는 단계</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition duration-200">
+                            <input type="radio" name="readingLevel${childCount}" value="advanced" class="text-blue-600 focus:ring-blue-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-medium text-gray-900">고급</div>
+                                <div class="text-xs text-gray-500">다양한 책을 읽는 단계</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            `;
+
+        additionalChildrenDiv.appendChild(childDiv);
+    }
+
+    function removeChild(button) {
+        button.closest('.bg-gray-50').remove();
+    }
+
+    // 전체 동의 체크박스 기능
+    document.getElementById('agreeAll').addEventListener('change', function() {
+        const checkboxes = ['terms', 'privacy', 'marketing'];
+        checkboxes.forEach(id => {
+            document.getElementById(id).checked = this.checked;
+        });
+    });
+
+    // 개별 체크박스 변경 시 전체 동의 상태 업데이트
+    ['terms', 'privacy', 'marketing'].forEach(id => {
+        document.getElementById(id).addEventListener('change', function() {
+            const allChecked = ['terms', 'privacy', 'marketing'].every(id =>
+                document.getElementById(id).checked
+            );
+            document.getElementById('agreeAll').checked = allChecked;
+        });
+    });
+
+    // 폼 제출 처리
+    document.getElementById('childInfoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // 회원가입 완료 알림
+        alert('회원가입이 완료되었습니다! 꾸무즈와 함께 즐거운 독서 여정을 시작해보세요.');
+
+        // 메인 페이지로 이동 (실제로는 서버로 데이터 전송)
+        // window.location.href = '/';
+    });
+</script>
+</body>
+</html>
