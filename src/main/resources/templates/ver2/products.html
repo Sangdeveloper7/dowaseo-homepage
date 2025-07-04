@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 제품 카탈로그</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .spec-table td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 16px;
+        }
+        .spec-table th {
+            background-color: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-indigo-600">꾸무즈</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-indigo-600">홈</a>
+                <a href="#" class="text-indigo-600 font-medium">제품</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600">챌린지</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600">리뷰</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600">Q&A</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            연령별 맞춤형 독서 기기
+        </h1>
+        <p class="text-xl mb-8 opacity-90">
+            아이의 성장 단계에 맞는 꾸무즈 제품을 찾아보세요
+        </p>
+        <div class="flex justify-center space-x-4">
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">3-5세</span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">6-9세</span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">10-13세</span>
+        </div>
+    </div>
+</section>
+
+<!-- Product Comparison Section -->
+<section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">제품 비교</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                각 제품의 특징을 비교해보고 아이에게 가장 적합한 꾸무즈를 선택하세요
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <!-- 꾸무즈 주니어 -->
+            <div class="product-card bg-white rounded-2xl p-8 shadow-lg relative">
+                <div class="text-center mb-6">
+                    <div class="w-24 h-24 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-baby text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">꾸무즈 주니어</h3>
+                    <p class="text-gray-600 mb-4">유아 (3-5세)</p>
+                    <div class="text-3xl font-bold text-indigo-600 mb-4">89,000원</div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">그림책 중심 콘텐츠</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">터치 인터랙션</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">음성 읽기 지원</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">안전한 실리콘 케이스</span>
+                    </li>
+                </ul>
+
+                <button class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">
+                    구매하기
+                </button>
+            </div>
+
+            <!-- 꾸무즈 스탠다드 -->
+            <div class="product-card bg-white rounded-2xl p-8 shadow-lg relative border-2 border-indigo-500">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span class="bg-indigo-500 text-white px-4 py-1 rounded-full text-sm font-medium">인기</span>
+                </div>
+                <div class="text-center mb-6">
+                    <div class="w-24 h-24 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-child text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">꾸무즈 스탠다드</h3>
+                    <p class="text-gray-600 mb-4">저학년 (6-9세)</p>
+                    <div class="text-3xl font-bold text-indigo-600 mb-4">129,000원</div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">독서력 향상 프로그램</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">인터랙티브 퀴즈</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">독후 활동 지원</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">학습 진도 관리</span>
+                    </li>
+                </ul>
+
+                <button class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">
+                    구매하기
+                </button>
+            </div>
+
+            <!-- 꾸무즈 프리미엄 -->
+            <div class="product-card bg-white rounded-2xl p-8 shadow-lg relative">
+                <div class="text-center mb-6">
+                    <div class="w-24 h-24 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">꾸무즈 프리미엄</h3>
+                    <p class="text-gray-600 mb-4">고학년 (10-13세)</p>
+                    <div class="text-3xl font-bold text-indigo-600 mb-4">159,000원</div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">독서 분석 AI</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">어휘력 향상 프로그램</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">독후 활동 및 글쓰기</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span class="text-sm">학습 통계 리포트</span>
+                    </li>
+                </ul>
+
+                <button class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">
+                    구매하기
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detailed Specifications -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">상세 스펙 비교</h2>
+            <p class="text-gray-600">각 제품의 세부 사양을 한눈에 비교해보세요</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="spec-table w-full bg-white rounded-lg shadow-lg">
+                <thead>
+                <tr>
+                    <th class="text-left">구분</th>
+                    <th class="text-center">꾸무즈 주니어</th>
+                    <th class="text-center">꾸무즈 스탠다드</th>
+                    <th class="text-center">꾸무즈 프리미엄</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="font-medium">대상 연령</td>
+                    <td class="text-center">3-5세</td>
+                    <td class="text-center">6-9세</td>
+                    <td class="text-center">10-13세</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="font-medium">화면 크기</td>
+                    <td class="text-center">7인치</td>
+                    <td class="text-center">8인치</td>
+                    <td class="text-center">10인치</td>
+                </tr>
+                <tr>
+                    <td class="font-medium">배터리 지속시간</td>
+                    <td class="text-center">12시간</td>
+                    <td class="text-center">15시간</td>
+                    <td class="text-center">18시간</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="font-medium">콘텐츠 수</td>
+                    <td class="text-center">1,000권+</td>
+                    <td class="text-center">3,000권+</td>
+                    <td class="text-center">5,000권+</td>
+                </tr>
+                <tr>
+                    <td class="font-medium">AI 기능</td>
+                    <td class="text-center">-</td>
+                    <td class="text-center">기본</td>
+                    <td class="text-center">고급</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="font-medium">부모 앱 연동</td>
+                    <td class="text-center">○</td>
+                    <td class="text-center">○</td>
+                    <td class="text-center">○</td>
+                </tr>
+                <tr>
+                    <td class="font-medium">방수 기능</td>
+                    <td class="text-center">IPX4</td>
+                    <td class="text-center">IPX5</td>
+                    <td class="text-center">IPX7</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="font-medium">무게</td>
+                    <td class="text-center">350g</td>
+                    <td class="text-center">450g</td>
+                    <td class="text-center">580g</td>
+                </tr>
+                <tr>
+                    <td class="font-medium">보증기간</td>
+                    <td class="text-center">1년</td>
+                    <td class="text-center">1년</td>
+                    <td class="text-center">2년</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Purchase Options -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">구매 옵션</h2>
+            <p class="text-gray-600">다양한 구매 방법과 혜택을 확인하세요</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-credit-card text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">무이자 할부</h3>
+                <p class="text-sm text-gray-600">최대 12개월 무이자 할부 가능</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-shipping-fast text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">무료 배송</h3>
+                <p class="text-sm text-gray-600">전국 무료 배송 서비스</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-exchange-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">30일 체험</h3>
+                <p class="text-sm text-gray-600">30일 무료 체험 후 교환 가능</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-percentage text-red-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">챌린지 페이백</h3>
+                <p class="text-sm text-gray-600">독서 챌린지 완료 시 최대 20% 페이백</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Recommendations -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">제품 추천 가이드</h2>
+            <p class="text-gray-600">아이의 상황에 맞는 최적의 제품을 추천해드립니다</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-6 rounded-lg border border-pink-200">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-pink-500 text-xl mr-3"></i>
+                    <h3 class="font-bold text-gray-900">독서 입문자</h3>
+                </div>
+                <p class="text-gray-600 mb-4">책을 읽기 시작한 아이들에게는</p>
+                <div class="bg-white p-3 rounded-lg">
+                    <span class="font-medium text-pink-600">꾸무즈 주니어</span>를 추천합니다
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-lg border border-blue-200">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-trophy text-blue-500 text-xl mr-3"></i>
+                    <h3 class="font-bold text-gray-900">학습 향상</h3>
+                </div>
+                <p class="text-gray-600 mb-4">독서력 향상이 필요한 아이들에게는</p>
+                <div class="bg-white p-3 rounded-lg">
+                    <span class="font-medium text-blue-600">꾸무즈 스탠다드</span>를 추천합니다
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-lg border border-purple-200">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-rocket text-purple-500 text-xl mr-3"></i>
+                    <h3 class="font-bold text-gray-900">고급 학습</h3>
+                </div>
+                <p class="text-gray-600 mb-4">심화 학습이 필요한 아이들에게는</p>
+                <div class="bg-white p-3 rounded-lg">
+                    <span class="font-medium text-purple-600">꾸무즈 프리미엄</span>을 추천합니다
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="gradient-bg text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold mb-4">지금 바로 시작하세요</h2>
+        <p class="text-xl mb-8 opacity-90">
+            아이의 독서 습관 형성을 위한 첫 걸음을 함께 해보세요
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors">
+                제품 상담받기
+            </button>
+            <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-indigo-600 transition-colors">
+                카탈로그 다운로드
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">꾸무즈</h3>
+                <p class="text-gray-400 mb-4">아이들의 독서 습관 형성을 위한 최고의 파트너</p>
+                <div class="flex space-x-4">
+                    <i class="fab fa-facebook text-xl hover:text-blue-400 cursor-pointer"></i>
+                    <i class="fab fa-instagram text-xl hover:text-pink-400 cursor-pointer"></i>
+                    <i class="fab fa-youtube text-xl hover:text-red-400 cursor-pointer"></i>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">제품</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">꾸무즈 주니어</a></li>
+                    <li><a href="#" class="hover:text-white">꾸무즈 스탠다드</a></li>
+                    <li><a href="#" class="hover:text-white">꾸무즈 프리미엄</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">서비스</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">독서 챌린지</a></li>
+                    <li><a href="#" class="hover:text-white">체험 후기</a></li>
+                    <li><a href="#" class="hover:text-white">고객지원</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">고객센터</h4>
+                <p class="text-gray-400 mb-2">1588-1234</p>
+                <p class="text-gray-400 mb-2">평일 09:00 - 18:00</p>
+                <p class="text-gray-400">support@coomooz.com</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 꾸무즈(coomooz). 모든 권리 보유.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 제품 카드 인터랙션
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+            this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        });
+    });
+
+    // 구매 버튼 클릭 이벤트
+    document.querySelectorAll('button').forEach(button => {
+        if (button.textContent.includes('구매하기')) {
+            button.addEventListener('click', function() {
+                alert('구매 페이지로 이동합니다.');
+            });
+        }
+    });
+</script>
+</body>
+</html>

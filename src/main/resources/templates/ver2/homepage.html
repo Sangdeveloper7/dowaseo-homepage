@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꾸무즈 - 아이들의 독서 습관 형성을 위한 최고의 파트너</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans">
+<!-- Header -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-purple-600">coomooz</h1>
+                <span class="ml-2 text-sm text-gray-500">꾸무즈</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-purple-600 font-medium">홈</a>
+                <a href="#products" class="text-gray-700 hover:text-purple-600 font-medium">제품</a>
+                <a href="#challenge" class="text-gray-700 hover:text-purple-600 font-medium">챌린지</a>
+                <a href="#reviews" class="text-gray-700 hover:text-purple-600 font-medium">후기</a>
+                <a href="#qna" class="text-gray-700 hover:text-purple-600 font-medium">Q&A</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button class="bg-purple-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-purple-700 transition">
+                    구매하기
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="gradient-bg hero-pattern text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                아이들의 독서 습관 형성을 위한<br>
+                <span class="text-yellow-300">최고의 파트너</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-purple-100">
+                꾸무즈는 아이들이 책을 좋아하게 만들고, 스스로 독서하는 습관을 만들어주는 혁신적인 독서 기기입니다.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+                    <i class="fas fa-shopping-cart mr-2"></i>
+                    지금 구매하기
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-purple-600 transition">
+                    <i class="fas fa-play mr-2"></i>
+                    제품 소개 영상
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Promotion Banner -->
+<section class="bg-gradient-to-r from-pink-500 to-purple-600 text-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-2xl font-bold mb-2">
+                <i class="fas fa-gift mr-2"></i>
+                독서 챌린지 참여하고 최대 20% 페이백 받으세요!
+            </h2>
+            <p class="text-lg">30일, 60일 독서 챌린지 완료 시 구매 금액 환급 혜택</p>
+        </div>
+    </div>
+</section>
+
+<!-- Product Curation Banner -->
+<section class="bg-gradient-to-r from-blue-500 to-teal-400 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold mb-4">
+                우리 아이에게 딱 맞는 꾸무즈 제품 추천받기
+            </h2>
+            <p class="text-lg mb-6">아이의 연령, 독서 수준, 관심사에 맞춘 맞춤형 제품 추천</p>
+            <button class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                <i class="fas fa-magic mr-2"></i>
+                맞춤 추천 받기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section id="products" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">연령별 맞춤 제품</h2>
+            <p class="text-xl text-gray-600">아이의 나이와 발달 단계에 맞는 꾸무즈 제품을 만나보세요</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 꾸무즈 주니어 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-yellow-400 to-orange-400 p-6">
+                    <div class="text-white text-center">
+                        <h3 class="text-2xl font-bold mb-2">꾸무즈 주니어</h3>
+                        <p class="text-lg">유아 (3-5세)</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">그림책과 짧은 이야기로 독서에 첫 발을 내딛는 유아를 위한 제품</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>터치 인터페이스</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>캐릭터 스토리텔링</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>안전 소재 사용</span>
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-4">89,000원</div>
+                        <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700 transition">
+                            구매하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 꾸무즈 스탠다드 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover border-2 border-purple-500">
+                <div class="bg-purple-500 text-white px-4 py-2 text-center font-bold">
+                    BEST SELLER
+                </div>
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6">
+                    <div class="text-white text-center">
+                        <h3 class="text-2xl font-bold mb-2">꾸무즈 스탠다드</h3>
+                        <p class="text-lg">저학년 (6-9세)</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">독서력 향상과 다양한 인터랙티브 활동이 가능한 초등 저학년용 제품</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>독서 퀴즈 시스템</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>어휘력 향상 프로그램</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>독서 진행률 추적</span>
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-4">129,000원</div>
+                        <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700 transition">
+                            구매하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 꾸무즈 프리미엄 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-green-500 to-blue-500 p-6">
+                    <div class="text-white text-center">
+                        <h3 class="text-2xl font-bold mb-2">꾸무즈 프리미엄</h3>
+                        <p class="text-lg">고학년 (10-13세)</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4">독서 분석, 어휘력 향상, 독후활동까지 가능한 고학년 맞춤형 제품</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>AI 독서 분석</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>독후 활동 시스템</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>학습 관리 기능</span>
+                        </li>
+                    </ul>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600 mb-4">159,000원</div>
+                        <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700 transition">
+                            구매하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">꾸무즈만의 특별한 기능</h2>
+            <p class="text-xl text-gray-600">효과적인 독서 습관 형성을 위한 꾸무즈의 핵심 기능</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-user-cog text-3xl text-purple-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">맞춤형 독서 경험</h3>
+                <p class="text-gray-600">아이의 연령, 독서 수준, 관심사에 맞춘 맞춤형 독서 콘텐츠를 제공합니다.</p>
+            </div>
+
+            <div class="text-center">
+                <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-gamepad text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">재미있는 독서 활동</h3>
+                <p class="text-gray-600">게임화된 요소와 인터랙티브 기능으로 아이들이 책 읽기를 즐겁게 경험할 수 있습니다.</p>
+            </div>
+
+            <div class="text-center">
+                <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-chart-line text-3xl text-blue-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">체계적인 습관 형성</h3>
+                <p class="text-gray-600">30일, 60일 챌린지 프로그램을 통해 꾸준한 독서 습관을 효과적으로 형성할 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Challenge Section -->
+<section id="challenge" class="py-20 bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">꾸무즈 독서 챌린지</h2>
+            <p class="text-xl">꾸준한 독서 습관을 형성하고 최대 20% 페이백까지 받아보세요</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                <div class="text-center mb-6">
+                    <div class="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full inline-block font-bold mb-4">
+                        30일 챌린지
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">입문자 추천</h3>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                        <span>매일 10분 이상 독서 인증</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                        <span>75% 이상 달성 시 10% 페이백</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                        <span>100% 달성 시 15% 페이백</span>
+                    </li>
+                </ul>
+                <button class="w-full bg-yellow-400 text-yellow-900 py-3 rounded-lg font-bold hover:bg-yellow-300 transition">
+                    30일 챌린지 시작
+                </button>
+            </div>
+
+            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 border-2 border-yellow-400">
+                <div class="text-center mb-6">
+                    <div class="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full inline-block font-bold mb-2">
+                        BEST
+                    </div>
+                    <div class="bg-green-400 text-green-900 px-4 py-2 rounded-full inline-block font-bold mb-4">
+                        60일 챌린지
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">강력한 습관 형성</h3>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                        <span>매일 15분 이상 독서 인증</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                        <span>75% 이상 달성 시 15% 페이백</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                        <span>100% 달성 시 20% 페이백</span>
+                    </li>
+                </ul>
+                <button class="w-full bg-green-400 text-green-900 py-3 rounded-lg font-bold hover:bg-green-300 transition">
+                    60일 챌린지 시작
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews Section -->
+<section id="reviews" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">실제 사용자 후기</h2>
+            <p class="text-xl text-gray-600">꾸무즈를 통해 독서 습관을 형성한 가족들의 생생한 후기</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="ml-2 text-gray-600">김○○님</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "6살 아이가 책을 거의 보지 않았는데, 꾸무즈를 사용한 후 매일 밤 책 읽는 시간을 기다릴 정도로 변했어요. 30일 챌린지를 100% 완료했답니다!"
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.01.15
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="ml-2 text-gray-600">박○○님</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "아이가 디지털 기기만 좋아했는데, 꾸무즈를 통해 책의 즐거움을 알게 된 것 같아요. 60일 챌린지로 확실한 습관이 형성되었고 페이백까지 받아 더 만족합니다."
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.01.10
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="ml-2 text-gray-600">이○○님</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    "처음엔 반신반의했지만, 게임처럼 접근해서 아이가 흥미를 갖더라고요. 인증샷 올리는 것도 아이가 자발적으로 하게 되었고, 어휘력도 확실히 늘었어요."
+                </p>
+                <div class="text-sm text-gray-500">
+                    <i class="fas fa-calendar mr-1"></i>
+                    2024.01.05
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">꾸무즈 혜택</h2>
+            <p class="text-xl text-gray-600">구매부터 사용까지, 다양한 혜택을 제공합니다</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white p-6 rounded-xl text-center">
+                <i class="fas fa-user-plus text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">회원가입</h3>
+                <p class="text-sm">10,000 포인트 적립</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-500 to-purple-500 text-white p-6 rounded-xl text-center">
+                <i class="fas fa-shopping-cart text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">제품구매시</h3>
+                <p class="text-sm">결제금액 3% 마일리지 적립</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-green-500 to-blue-500 text-white p-6 rounded-xl text-center">
+                <i class="fas fa-clipboard-list text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">제품정보 등록시</h3>
+                <p class="text-sm">3,000 포인트 적립</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-yellow-500 to-orange-500 text-white p-6 rounded-xl text-center">
+                <i class="fas fa-star text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">상품 리뷰 등록시</h3>
+                <p class="text-sm">1,000 포인트 적립</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-pink-500 to-red-500 text-white p-6 rounded-xl text-center">
+                <i class="fas fa-camera text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">포토 리뷰 등록시</h3>
+                <p class="text-sm">3,000 포인트 적립</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="qna" class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">자주 묻는 질문</h2>
+            <p class="text-xl text-gray-600">꾸무즈에 대한 궁금증을 해결해 드립니다</p>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-white rounded-lg shadow-md">
+                <div class="p-6 cursor-pointer" onclick="toggleFAQ(1)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-900">꾸무즈는 어떤 연령대에 적합한가요?</h3>
+                        <i class="fas fa-chevron-down text-gray-500" id="faq-icon-1"></i>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 hidden" id="faq-content-1">
+                    <p class="text-gray-600">꾸무즈는 3세부터 13세까지의 아이들을 위해 디자인되었습니다. 연령별로 다른 제품 라인업(주니어, 스탠다드, 프리미엄)을 제공하고 있어 아이의 발달 단계에 맞게 선택할 수 있습니다.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md">
+                <div class="p-6 cursor-pointer" onclick="toggleFAQ(2)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-900">챌린지는 어떻게 참여하나요?</h3>
+                        <i class="fas fa-chevron-down text-gray-500" id="faq-icon-2"></i>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 hidden" id="faq-content-2">
+                    <p class="text-gray-600">꾸무즈 제품 구매 후 앱을 다운로드하여 회원가입을 하시면 30일 또는 60일 챌린지에 참여할 수 있습니다. 매일 독서 후 앱이나 카카오톡 오픈채팅방에 인증샷을 올리면 자동으로 진행률이 업데이트됩니다.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md">
+                <div class="p-6 cursor-pointer" onclick="toggleFAQ(3)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-900">페이백은 어떻게 받을 수 있나요?</h3>
+                        <i class="fas fa-chevron-down text-gray-500" id="faq-icon-3"></i>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 hidden" id="faq-content-3">
+                    <p class="text-gray-600">챌린지 달성률에 따라 자동으로 계산되며, 30일 챌린지는 최대 15%, 60일 챌린지는 최대 20%의 페이백이 제공됩니다. 챌린지 종료 후 7일 이내에 등록된 계좌로 환급됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">coomooz</h3>
+                <p class="text-gray-400 mb-4">아이들의 독서 습관 형성을 위한 최고의 파트너</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">제품</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">꾸무즈 주니어</a></li>
+                    <li><a href="#" class="hover:text-white">꾸무즈 스탠다드</a></li>
+                    <li><a href="#" class="hover:text-white">꾸무즈 프리미엄</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">고객지원</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">자주 묻는 질문</a></li>
+                    <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+                    <li><a href="#" class="hover:text-white">사용자 매뉴얼</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">고객상담센터</h4>
+                <div class="text-gray-400">
+                    <p class="text-xl font-bold text-white mb-2">1588-XXXX</p>
+                    <p class="mb-4">365일 24시간</p>
+                    <p class="text-sm">평일 09시 ~ 18시<br>토요일 09시 ~ 17시<br>일요일 및 공휴일 휴무</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 꾸무즈(coomooz). 모든 권리 보유.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleFAQ(id) {
+        const content = document.getElementById(`faq-content-${id}`);
+        const icon = document.getElementById(`faq-icon-${id}`);
+
+        if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+        } else {
+            content.classList.add('hidden');
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+        }
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
