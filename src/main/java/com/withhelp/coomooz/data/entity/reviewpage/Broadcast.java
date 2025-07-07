@@ -1,13 +1,19 @@
 package com.withhelp.coomooz.data.entity.reviewpage;
 
 import com.withhelp.coomooz.data.entity.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "broadcast")
+@Getter
+@Setter
+@ToString
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Broadcast extends BaseEntity {
 
     @Id
