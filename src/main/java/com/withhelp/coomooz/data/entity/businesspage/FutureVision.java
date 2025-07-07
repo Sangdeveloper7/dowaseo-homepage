@@ -1,11 +1,17 @@
 package com.withhelp.coomooz.data.entity.businesspage;
 
 import com.withhelp.coomooz.data.entity.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.*;
 
+@Entity
+@Table(name = "future_vision")
+@Getter
+@Setter
+@ToString
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class FutureVision extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
