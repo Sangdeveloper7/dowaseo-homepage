@@ -1,0 +1,104 @@
+{
+  "business_header": {
+    "section_title": "사업 소개",
+    "section_description": "꾸무즈는 혁신적인 독서 교육 기술을 기반으로 다양한 사업 영역에서 아이들의 학습 경험을 향상시키는 솔루션을 제공합니다.",
+    "areas": [
+      { "area_title": "독서 교육", "area_description": "AI 기반 맞춤형 독서 교육 솔루션" },
+      { "area_title": "기술 개발", "area_description": "교육 기술 연구개발 및 플랫폼 구축" },
+      { "area_title": "파트너십", "area_description": "교육기관 및 기업과의 전략적 협력" },
+      { "area_title": "생산 시설", "area_description": "스마트 제조 시스템 및 품질 관리" }
+    ]
+  },
+  "reading_education": {
+    "section_title": "독서 교육 사업",
+    "section_subtitle": "AI 기반 맞춤형 독서 솔루션",
+    "features": [
+      {
+        "feature_title": "연령별 맞춤 콘텐츠",
+        "feature_description": "3세부터 13세까지 아이의 발달 단계에 맞는 독서 콘텐츠 제공"
+      },
+      {
+        "feature_title": "게임화 학습",
+        "feature_description": "재미있는 퀴즈와 인터랙티브 요소로 능동적인 독서 참여 유도"
+      },
+      {
+        "feature_title": "학습 진도 추적",
+        "feature_description": "실시간 학습 분석을 통한 개인별 맞춤 학습 경로 제시"
+      }
+    ],
+    "stats": [
+      { "value": "15,000+", "label": "등록 학생 수" },
+      { "value": "500+", "label": "도서 콘텐츠" },
+      { "value": "98%", "label": "학습 완료율" },
+      { "value": "4.9", "label": "만족도 점수" }
+    ]
+  },
+  "tech_development": {
+    "section_title": "기술 개발 사업",
+    "areas": [
+      { "tech_name": "AI 엔진", "tech_description": "자연어 처리 및 학습 패턴 분석을 통한 지능형 교육 시스템" },
+      { "tech_name": "앱 플랫폼", "tech_description": "크로스 플랫폼 모바일 앱 및 웹 서비스 개발" },
+      { "tech_name": "클라우드 시스템", "tech_description": "안전하고 확장 가능한 클라우드 인프라 구축" }
+    ],
+    "stack": {
+      "Frontend": "React, Vue.js",
+      "Backend": "Node.js, Python",
+      "Database": "MongoDB, PostgreSQL",
+      "AI/ML": "TensorFlow, PyTorch"
+    }
+  },
+  "partnership": {
+    "section_title": "파트너십 사업",
+    "partners": [
+      {
+        "partner_type": "교육기관 협력",
+        "partner_description": "전국 250개 초등학교 및 유치원과 파트너십 체결",
+        "details": [
+          "맞춤형 교육 프로그램 제공",
+          "교사 연수 및 지원",
+          "학습 성과 분석 리포트"
+        ]
+      },
+      {
+        "partner_type": "기업 파트너",
+        "partner_description": "교육 콘텐츠 및 기술 개발 협력사",
+        "details": [
+          "출판사 콘텐츠 라이선스",
+          "기술 공동 개발",
+          "해외 진출 파트너십"
+        ]
+      },
+      {
+        "partner_type": "글로벌 네트워크",
+        "partner_description": "아시아 5개국 교육 시장 진출",
+        "details": [
+          "현지화 콘텐츠 개발",
+          "유통 파트너십",
+          "기술 지원 서비스"
+        ]
+      }
+    ]
+  },
+  "production": {
+    "section_title": "생산 시설",
+    "section_subtitle": "스마트 제조 시스템",
+    "location_scale": "경기도 수원시 영통구 소재 3,000㎡ 스마트 팩토리",
+    "certifications": "ISO 9001, KC 인증, CE 마킹 획득",
+    "capacity": "월 10,000대 독서 기기 생산 가능",
+    "stats": [
+      { "value": "45명", "label": "전체 직원" },
+      { "value": "12명", "label": "R&D 인력" },
+      { "value": "15대", "label": "생산 설비" },
+      { "value": "99.5%", "label": "품질 수준" }
+    ]
+  },
+  "vision": {
+    "section_title": "미래 비전",
+    "vision_statement": "꾸무즈는 전 세계 아이들이 책을 사랑하게 만드는 글로벌 교육 기술 리더가 되겠습니다.",
+    "goals": [
+      { "goal_name": "혁신 기술", "goal_description": "AI와 AR/VR을 활용한 차세대 교육 솔루션 개발" },
+      { "goal_name": "글로벌 확장", "goal_description": "2025년까지 아시아 태평양 10개국 진출 목표" },
+      { "goal_name": "사회적 가치", "goal_description": "모든 아이들이 평등한 교육 기회를 누릴 수 있도록" }
+    ]
+  }
+}
