@@ -36,5 +36,10 @@ out/
 ### VS Code ###
 .vscode/
 
+...
+
 ### Dont push front ###
 echo "front/" >> .gitignore
+
+### Do not commit application config ###
+/src/main/resources/application.properties
