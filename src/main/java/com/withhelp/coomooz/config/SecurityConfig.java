@@ -42,12 +42,59 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 세션 사용 안함
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/", "/index.html", "/static/**", "/logo*.png", "/favicon.ico", "/manifest.json", "/robots.txt", "/api/announces/latest", "/api/notices", "/api/qnas", "/api/press-releases").permitAll() // 프론트엔드 정적 리소스 및 공지사항 관련 API 허용
-//                .requestMatchers(HttpMethod.GET, "/api/**").permitAll() // 모든 GET API 요청 허용 (포괄적인 규칙 유지)
-                .requestMatchers("/api/v1/admin/sign-up", "/api/v1/admin/sign-in", "/api/v1/admin/reset-password").permitAll() // 관리자 회원가입, 로그인 및 비밀번호 재설정 허용
-                .requestMatchers("/admin/**").hasRole("ADMIN") // /admin 경로에 대한 접근 제어 (ADMIN 권한 필요)
-                .requestMatchers("/admin/login").permitAll() // /admin/login 페이지는 인증 없이 접근 허용
-                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/webjars/**", "/access-denied").permitAll() // Swagger 및 기타 정적 리소스 허용하
+                // 프론트엔드 정적 리소스 및 공지사항 관련 API 허용
+                .requestMatchers("/", "/index.html", "/static/**", "/logo*.png", "/favicon.ico", "/manifest.json", "/robots.txt", "/access-denied").permitAll()
+
+                // User Controller (Admin related) - 모두 권한 필요 없음
+                .requestMatchers(HttpMethod.POST, "/api/v1/admin/sign-up", "/api/v1/admin/sign-in", "/api/v1/admin/reset-password").permitAll()
+
+                // Main Controller
+                .requestMatchers(HttpMethod.GET, "/api/main/latest").permitAll()
+                .requestMatchers("/api/main/**").hasRole("ADMIN")
+
+                // Announce Controller
+                .requestMatchers(HttpMethod.GET, "/api/announces/latest").permitAll()
+                .requestMatchers("/api/announces/**").hasRole("ADMIN")
+
+                // Business Introduce Controller
+                .requestMatchers(HttpMethod.GET, "/api/business-introduces/latest").permitAll()
+                .requestMatchers("/api/business-introduces/**").hasRole("ADMIN")
+
+                // Introduce Controller
+                .requestMatchers(HttpMethod.GET, "/api/introduces/latest").permitAll()
+                .requestMatchers("/api/introduces/**").hasRole("ADMIN")
+
+                // Kakao Review Controller
+                .requestMatchers(HttpMethod.GET, "/api/kakao-reviews").permitAll()
+                .requestMatchers("/api/kakao-reviews/**").hasRole("ADMIN")
+
+                // Notice Controller
+                .requestMatchers(HttpMethod.GET, "/api/notices").permitAll()
+                .requestMatchers("/api/notices/**").hasRole("ADMIN")
+
+                // Press Release Controller
+                .requestMatchers(HttpMethod.GET, "/api/press-releases").permitAll()
+                .requestMatchers("/api/press-releases/**").hasRole("ADMIN")
+
+                // QnA Controller
+                .requestMatchers(HttpMethod.GET, "/api/qnas").permitAll()
+                .requestMatchers("/api/qnas/**").hasRole("ADMIN")
+
+                // Review Controller
+                .requestMatchers(HttpMethod.GET, "/api/reviews/latest").permitAll()
+                .requestMatchers("/api/reviews/**").hasRole("ADMIN")
+
+                // School Review Controller
+                .requestMatchers(HttpMethod.GET, "/api/school-reviews").permitAll()
+                .requestMatchers("/api/school-reviews/**").hasRole("ADMIN")
+
+                // Admin UI 경로
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/admin/login").permitAll()
+
+                // Swagger 및 기타 정적 리소스 허용
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/webjars/**").permitAll()
+
                 .anyRequest().authenticated() // 그 외 모든 요청은 인증된 사용자만 접근 가능
             )
             .exceptionHandling(exceptions -> exceptions

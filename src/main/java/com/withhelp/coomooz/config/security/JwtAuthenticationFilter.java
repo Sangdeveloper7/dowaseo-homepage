@@ -24,8 +24,11 @@ public class JwtAuthenticationFilter extends GenericFilterBean {
 
         // permitAll() 경로 목록 (SecurityConfig와 일치해야 함)
         // 정적 리소스 및 특정 API 엔드포인트는 토큰 검사를 건너뜁니다.
-        if (requestURI.startsWith("/") ||
-            requestURI.startsWith("/index.html") ||
+        // 중요: 이전에 `requestURI.startsWith("/")` 조건이 여기에 있었습니다.
+        // 이 조건은 필터가 모든 요청에 대해 JWT 토큰 유효성 검사를 건너뛰게 하여,
+        // 권한 없는 접근 문제와 잘못된 보안 컨텍스트 처리로 이어졌습니다.
+        // 이제 특정 permitAll 경로만 필터를 우회하도록 수정되었습니다.
+        if (requestURI.startsWith("/index.html") ||
             requestURI.startsWith("/static/") ||
             requestURI.startsWith("/logo") ||
             requestURI.startsWith("/favicon.ico") ||
