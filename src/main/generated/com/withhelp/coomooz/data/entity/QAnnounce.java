@@ -21,6 +21,8 @@ public class QAnnounce extends EntityPathBase<Announce> {
 
     public final StringPath content = createString("content");
 
+    public final DateTimePath<java.time.LocalDateTime> createdAt = createDateTime("createdAt", java.time.LocalDateTime.class);
+
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
     public QAnnounce(String variable) {

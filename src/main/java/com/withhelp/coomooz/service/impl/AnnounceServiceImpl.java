@@ -22,6 +22,7 @@ public class AnnounceServiceImpl implements AnnounceService {
         return AnnounceDto.builder()
                 .id(announce.getId())
                 .content(announce.getContent())
+                .createdAt(announce.getCreatedAt())
                 .build();
     }
 
@@ -30,6 +31,7 @@ public class AnnounceServiceImpl implements AnnounceService {
         return announceDao.getAllAnnounces().stream().map(announce -> AnnounceDto.builder()
                 .id(announce.getId())
                 .content(announce.getContent())
+                .createdAt(announce.getCreatedAt())
                 .build()).collect(Collectors.toList());
     }
 
@@ -42,6 +44,7 @@ public class AnnounceServiceImpl implements AnnounceService {
         return AnnounceDto.builder()
                 .id(savedAnnounce.getId())
                 .content(savedAnnounce.getContent())
+                .createdAt(savedAnnounce.getCreatedAt())
                 .build();
     }
 
@@ -67,6 +70,7 @@ public class AnnounceServiceImpl implements AnnounceService {
         return AnnounceDto.builder()
                 .id(announce.getId())
                 .content(announce.getContent())
+                .createdAt(announce.getCreatedAt())
                 .build();
     }
 }
