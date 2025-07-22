@@ -39,6 +39,9 @@ public class Notice {
     @Column(nullable = false)
     private String keyword;
 
+    @Column(nullable = false)
+    private boolean visible = true;
+
     public Notice(String title, String content, String keyword) {
         this.title = title;
         this.content = content;

@@ -31,6 +31,8 @@ public class QNotice extends EntityPathBase<Notice> {
 
     public final NumberPath<Integer> viewCount = createNumber("viewCount", Integer.class);
 
+    public final BooleanPath visible = createBoolean("visible");
+
     public QNotice(String variable) {
         super(Notice.class, forVariable(variable));
     }

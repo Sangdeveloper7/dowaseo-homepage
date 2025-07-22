@@ -11,4 +11,5 @@ public interface NoticeService {
     NoticeDto updateNotice(Long id, NoticeDto noticeDto);
     void deleteNotice(Long id);
     NoticeDto incrementViewCount(Long id);
+    void changeVisible(Long id, boolean visible);
 }

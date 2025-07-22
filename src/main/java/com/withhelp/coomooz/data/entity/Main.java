@@ -26,11 +26,19 @@ public class Main {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
+    @Column(nullable = true) // 배경 이미지가 없을 수도 있으므로 nullable
+    private Long backgroundImageId;
+
     @CreatedDate
     @Column(updatable = false)
     private LocalDateTime createdAt;
 
     public Main(String content) {
         this.content = content;
+    }
+
+    public Main(String content, Long backgroundImageId) {
+        this.content = content;
+        this.backgroundImageId = backgroundImageId;
     }
 }

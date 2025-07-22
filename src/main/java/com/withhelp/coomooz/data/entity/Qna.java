@@ -36,6 +36,9 @@ public class Qna {
     @Column(nullable = false)
     private Integer helpfulCount = 0;
 
+    @Column(nullable = false)
+    private boolean visible = true;
+
     public Qna(String title, String content) {
         this.title = title;
         this.content = content;

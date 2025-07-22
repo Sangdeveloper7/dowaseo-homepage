@@ -19,6 +19,8 @@ public class QMain extends EntityPathBase<Main> {
 
     public static final QMain main = new QMain("main");
 
+    public final NumberPath<Long> backgroundImageId = createNumber("backgroundImageId", Long.class);
+
     public final StringPath content = createString("content");
 
     public final DateTimePath<java.time.LocalDateTime> createdAt = createDateTime("createdAt", java.time.LocalDateTime.class);

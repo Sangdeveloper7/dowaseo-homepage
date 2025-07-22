@@ -55,4 +55,10 @@ public class QnaController {
         QnaDto updatedQna = qnaService.incrementHelpfulCount(id);
         return updatedQna != null ? new ResponseEntity<>(updatedQna, HttpStatus.OK) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
+    @PostMapping("/change/visible/{status}/{id}")
+    public ResponseEntity<Void> changeVisible(@PathVariable boolean status, @PathVariable Long id) {
+        qnaService.changeVisible(id, status);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
 }

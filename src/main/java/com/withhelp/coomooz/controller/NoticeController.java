@@ -55,4 +55,10 @@ public class NoticeController {
         NoticeDto updatedNotice = noticeService.incrementViewCount(id);
         return updatedNotice != null ? new ResponseEntity<>(updatedNotice, HttpStatus.OK) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
+    @PostMapping("/change/visible/{status}/{id}")
+    public ResponseEntity<Void> changeVisible(@PathVariable boolean status, @PathVariable Long id) {
+        noticeService.changeVisible(id, status);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
 }

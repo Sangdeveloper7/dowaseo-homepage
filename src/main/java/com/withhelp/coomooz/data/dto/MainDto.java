@@ -11,4 +11,6 @@ public class MainDto {
     private Long id;
     private String content;
     private LocalDateTime createdAt;
+    private Long backgroundImageId;
+    private String backgroundImageFilePath;
 }

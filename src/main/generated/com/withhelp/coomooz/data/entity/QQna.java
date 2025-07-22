@@ -29,6 +29,8 @@ public class QQna extends EntityPathBase<Qna> {
 
     public final StringPath title = createString("title");
 
+    public final BooleanPath visible = createBoolean("visible");
+
     public QQna(String variable) {
         super(Qna.class, forVariable(variable));
     }

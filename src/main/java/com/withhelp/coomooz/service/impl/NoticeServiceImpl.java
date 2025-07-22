@@ -30,6 +30,7 @@ public class NoticeServiceImpl implements NoticeService {
         notice.setKeyword(noticeDto.getKeyword());
         notice.setViewCount(0);
         notice.setCreatedAt(LocalDateTime.now());
+        notice.setVisible(noticeDto.isVisible());
 
         Notice savedNotice = noticeDao.createNotice(notice);
 
@@ -56,6 +57,7 @@ public class NoticeServiceImpl implements NoticeService {
             notice.setTitle(noticeDto.getTitle());
             notice.setContent(noticeDto.getContent());
             notice.setKeyword(noticeDto.getKeyword());
+            notice.setVisible(noticeDto.isVisible());
             // viewCount는 incrementViewCount를 통해 변경되므로 업데이트 시에는 변경하지 않음
             Notice updatedNotice = noticeDao.updateNotice(notice);
             return convertToDto(updatedNotice);
@@ -82,6 +84,18 @@ public class NoticeServiceImpl implements NoticeService {
         }
     }
 
+    @Override
+    public void changeVisible(Long id, boolean visible) {
+        Optional<Notice> optionalNotice = noticeDao.getNotice(id);
+        if (optionalNotice.isPresent()) {
+            Notice notice = optionalNotice.get();
+            notice.setVisible(visible);
+            noticeDao.updateNotice(notice);
+        } else {
+            throw new RuntimeException("Notice not found with id: " + id);
+        }
+    }
+
     private NoticeDto convertToDto(Notice notice) {
         NoticeDto dto = new NoticeDto();
         dto.setId(notice.getId());
@@ -90,6 +104,7 @@ public class NoticeServiceImpl implements NoticeService {
         dto.setCreatedAt(notice.getCreatedAt());
         dto.setViewCount(notice.getViewCount());
         dto.setKeyword(notice.getKeyword());
+        dto.setVisible(notice.isVisible());
         return dto;
     }
 }

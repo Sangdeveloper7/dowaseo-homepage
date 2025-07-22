@@ -29,6 +29,7 @@ public class QnaServiceImpl implements QnaService {
         qna.setContent(qnaDto.getContent());
         qna.setHelpfulCount(0);
         qna.setCreatedAt(LocalDateTime.now());
+        qna.setVisible(qnaDto.isVisible());
 
         Qna savedQna = qnaDao.createQna(qna);
 
@@ -54,6 +55,7 @@ public class QnaServiceImpl implements QnaService {
             Qna qna = optionalQna.get();
             qna.setTitle(qnaDto.getTitle());
             qna.setContent(qnaDto.getContent());
+            qna.setVisible(qnaDto.isVisible());
             // helpfulCount는 incrementHelpfulCount를 통해 변경되므로 업데이트 시에는 변경하지 않음
             Qna updatedQna = qnaDao.updateQna(qna);
             return convertToDto(updatedQna);
@@ -80,6 +82,18 @@ public class QnaServiceImpl implements QnaService {
         }
     }
 
+    @Override
+    public void changeVisible(Long id, boolean visible) {
+        Optional<Qna> optionalQna = qnaDao.getQna(id);
+        if (optionalQna.isPresent()) {
+            Qna qna = optionalQna.get();
+            qna.setVisible(visible);
+            qnaDao.updateQna(qna);
+        } else {
+            throw new RuntimeException("Qna not found with id: " + id);
+        }
+    }
+
     private QnaDto convertToDto(Qna qna) {
         QnaDto dto = new QnaDto();
         dto.setId(qna.getId());
@@ -87,6 +101,7 @@ public class QnaServiceImpl implements QnaService {
         dto.setContent(qna.getContent());
         dto.setCreatedAt(qna.getCreatedAt());
         dto.setHelpfulCount(qna.getHelpfulCount());
+        dto.setVisible(qna.isVisible());
         return dto;
     }
 }

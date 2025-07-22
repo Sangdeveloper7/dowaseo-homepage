@@ -1,6 +1,7 @@
 package com.withhelp.coomooz.service.impl;
 
 import com.withhelp.coomooz.data.dao.MainDao;
+import com.withhelp.coomooz.data.dao.BackgroundImageDao;
 import com.withhelp.coomooz.data.dto.MainDto;
 import com.withhelp.coomooz.data.entity.Main;
 import com.withhelp.coomooz.service.MainService;
@@ -16,16 +17,19 @@ import java.util.stream.Collectors;
 public class MainServiceImpl implements MainService {
 
     private final MainDao mainDao;
+    private final BackgroundImageDao backgroundImageDao;
 
     @Autowired
-    public MainServiceImpl(MainDao mainDao) {
+    public MainServiceImpl(MainDao mainDao, BackgroundImageDao backgroundImageDao) {
         this.mainDao = mainDao;
+        this.backgroundImageDao = backgroundImageDao;
     }
 
     @Override
     public MainDto createMain(MainDto mainDto) {
         Main main = new Main();
         main.setContent(mainDto.getContent());
+        main.setBackgroundImageId(mainDto.getBackgroundImageId());
         main.setCreatedAt(LocalDateTime.now());
 
         Main savedMain = mainDao.createMain(main);
@@ -51,6 +55,7 @@ public class MainServiceImpl implements MainService {
         if (optionalMain.isPresent()) {
             Main main = optionalMain.get();
             main.setContent(mainDto.getContent());
+            main.setBackgroundImageId(mainDto.getBackgroundImageId());
             Main updatedMain = mainDao.updateMain(main);
             return convertToDto(updatedMain);
         } else {
@@ -73,6 +78,11 @@ public class MainServiceImpl implements MainService {
         dto.setId(main.getId());
         dto.setContent(main.getContent());
         dto.setCreatedAt(main.getCreatedAt());
+        if (main.getBackgroundImageId() != null) {
+            backgroundImageDao.findById(main.getBackgroundImageId()).ifPresent(image -> {
+                dto.setBackgroundImageFilePath(image.getFilePath());
+            });
+        }
         return dto;
     }
 }

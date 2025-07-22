@@ -13,4 +13,5 @@ public class QnaDto {
     private String content;
     private LocalDateTime createdAt;
     private Integer helpfulCount;
+    private boolean visible;
 }

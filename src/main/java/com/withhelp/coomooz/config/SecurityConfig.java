@@ -74,6 +74,7 @@ public class SecurityConfig {
 
                 // Press Release Controller
                 .requestMatchers(HttpMethod.GET, "/api/press-releases").permitAll()
+                .requestMatchers(HttpMethod.PUT, "/api/press-releases/{id}/view-count").permitAll()
                 .requestMatchers("/api/press-releases/**").hasRole("ADMIN")
 
                 // QnA Controller
@@ -87,6 +88,10 @@ public class SecurityConfig {
                 // School Review Controller
                 .requestMatchers(HttpMethod.GET, "/api/school-reviews").permitAll()
                 .requestMatchers("/api/school-reviews/**").hasRole("ADMIN")
+
+                // Background Image Controller
+                .requestMatchers(HttpMethod.GET, "/api/background-images/active").permitAll()
+                .requestMatchers("/api/background-images/**").hasRole("ADMIN")
 
                 // Admin UI 경로
                 .requestMatchers("/admin/**").hasRole("ADMIN")

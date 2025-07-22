@@ -14,4 +14,5 @@ public class NoticeDto {
     private LocalDateTime createdAt;
     private Integer viewCount;
     private String keyword;
+    private boolean visible;
 }

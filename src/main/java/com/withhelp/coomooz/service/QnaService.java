@@ -11,4 +11,5 @@ public interface QnaService {
     QnaDto updateQna(Long id, QnaDto qnaDto);
     void deleteQna(Long id);
     QnaDto incrementHelpfulCount(Long id);
+    void changeVisible(Long id, boolean visible);
 }
