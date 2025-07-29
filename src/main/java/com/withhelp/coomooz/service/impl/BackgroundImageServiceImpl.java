@@ -102,6 +102,23 @@ public class BackgroundImageServiceImpl implements BackgroundImageService {
                 .orElse(null);
     }
 
+    @Override
+    public List<String> getExistingImageFileNames() {
+        Path uploadPath = Paths.get(uploadDirectory);
+        if (!Files.exists(uploadPath)) {
+            return List.of(); // Return empty list if directory doesn't exist
+        }
+        try (var stream = Files.list(uploadPath)) {
+            return stream
+                    .filter(Files::isRegularFile)
+                    .map(path -> "/photos/" + path.getFileName().toString()) // Convert to web-accessible path
+                    .collect(Collectors.toList());
+        } catch (IOException e) {
+            System.err.println("Failed to list existing image files: " + e.getMessage());
+            return List.of(); // Return empty list on error
+        }
+    }
+
     private BackgroundImageDto convertToDto(BackgroundImage image) {
         return BackgroundImageDto.builder()
                 .id(image.getId())

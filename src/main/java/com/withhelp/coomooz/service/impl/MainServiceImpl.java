@@ -29,8 +29,15 @@ public class MainServiceImpl implements MainService {
     public MainDto createMain(MainDto mainDto) {
         Main main = new Main();
         main.setContent(mainDto.getContent());
-        main.setBackgroundImageId(mainDto.getBackgroundImageId());
         main.setCreatedAt(LocalDateTime.now());
+
+        if (mainDto.getBackgroundImageFilePath() != null && !mainDto.getBackgroundImageFilePath().isEmpty()) {
+            backgroundImageDao.findByFilePath(mainDto.getBackgroundImageFilePath()).ifPresent(image -> {
+                main.setBackgroundImageId(image.getId());
+            });
+        } else {
+            main.setBackgroundImageId(null); // Clear if no path provided
+        }
 
         Main savedMain = mainDao.createMain(main);
 
@@ -55,7 +62,15 @@ public class MainServiceImpl implements MainService {
         if (optionalMain.isPresent()) {
             Main main = optionalMain.get();
             main.setContent(mainDto.getContent());
-            main.setBackgroundImageId(mainDto.getBackgroundImageId());
+
+            if (mainDto.getBackgroundImageFilePath() != null && !mainDto.getBackgroundImageFilePath().isEmpty()) {
+                backgroundImageDao.findByFilePath(mainDto.getBackgroundImageFilePath()).ifPresent(image -> {
+                    main.setBackgroundImageId(image.getId());
+                });
+            } else {
+                main.setBackgroundImageId(null); // Clear if no path provided
+            }
+
             Main updatedMain = mainDao.updateMain(main);
             return convertToDto(updatedMain);
         } else {

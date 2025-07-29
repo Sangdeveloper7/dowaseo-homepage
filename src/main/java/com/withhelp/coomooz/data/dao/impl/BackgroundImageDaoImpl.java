@@ -44,4 +44,9 @@ public class BackgroundImageDaoImpl implements BackgroundImageDao {
     public BackgroundImage update(BackgroundImage image) {
         return backgroundImageRepository.save(image);
     }
+
+    @Override
+    public Optional<BackgroundImage> findByFilePath(String filePath) {
+        return backgroundImageRepository.findByFilePath(filePath);
+    }
 }

@@ -12,4 +12,5 @@ public interface BackgroundImageDao {
     void deleteById(Long id);
     Optional<BackgroundImage> findActiveImage();
     BackgroundImage update(BackgroundImage image);
+    Optional<BackgroundImage> findByFilePath(String filePath);
 }

@@ -12,4 +12,5 @@ public interface BackgroundImageService {
     BackgroundImageDto setActiveImage(Long id);
     void deleteImage(Long id);
     BackgroundImageDto getActiveImage();
+    List<String> getExistingImageFileNames();
 }

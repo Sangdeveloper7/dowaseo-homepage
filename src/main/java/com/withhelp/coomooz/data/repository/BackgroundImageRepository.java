@@ -11,4 +11,5 @@ import java.util.List;
 public interface BackgroundImageRepository extends JpaRepository<BackgroundImage, Long> {
     Optional<BackgroundImage> findByActiveTrue();
     List<BackgroundImage> findAllByOrderByCreatedAtDesc();
+    Optional<BackgroundImage> findByFilePath(String filePath);
 }

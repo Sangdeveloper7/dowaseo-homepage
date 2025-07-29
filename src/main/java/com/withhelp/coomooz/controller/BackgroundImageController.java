@@ -50,4 +50,9 @@ public class BackgroundImageController {
         BackgroundImageDto activeImage = backgroundImageService.getActiveImage();
         return activeImage != null ? ResponseEntity.ok(activeImage) : ResponseEntity.notFound().build();
     }
+
+    @GetMapping("/existing")
+    public ResponseEntity<List<String>> getExistingImageFileNames() {
+        return ResponseEntity.ok(backgroundImageService.getExistingImageFileNames());
+    }
 }
