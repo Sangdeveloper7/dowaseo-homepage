@@ -45,7 +45,7 @@ public class BackgroundImageServiceImpl implements BackgroundImageService {
 
         BackgroundImage image = BackgroundImage.builder()
                 .filename(filename)
-                .filePath("/photos/" + filename) // 프론트엔드에서 접근할 경로
+                .filePath("/public/photos/" + filename) // 프론트엔드에서 접근할 경로
                 .active(false) // 기본적으로 비활성화 상태로 업로드
                 .createdAt(LocalDateTime.now())
                 .build();
@@ -111,7 +111,7 @@ public class BackgroundImageServiceImpl implements BackgroundImageService {
         try (var stream = Files.list(uploadPath)) {
             return stream
                     .filter(Files::isRegularFile)
-                    .map(path -> "/photos/" + path.getFileName().toString()) // Convert to web-accessible path
+                    .map(path -> "/public/photos/" + path.getFileName().toString()) // Convert to web-accessible path
                     .collect(Collectors.toList());
         } catch (IOException e) {
             System.err.println("Failed to list existing image files: " + e.getMessage());
