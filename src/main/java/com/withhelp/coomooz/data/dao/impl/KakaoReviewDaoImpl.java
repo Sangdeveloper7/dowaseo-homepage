@@ -4,6 +4,8 @@ import com.withhelp.coomooz.data.dao.KakaoReviewDao;
 import com.withhelp.coomooz.data.entity.KakaoReview;
 import com.withhelp.coomooz.data.repository.KakaoReviewRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,8 +32,8 @@ public class KakaoReviewDaoImpl implements KakaoReviewDao {
     }
 
     @Override
-    public List<KakaoReview> getAllReviews() {
-        return kakaoReviewRepository.findAll();
+    public Page<KakaoReview> getAllReviews(Pageable pageable) {
+        return kakaoReviewRepository.findAll(pageable);
     }
 
     @Override
@@ -45,7 +47,7 @@ public class KakaoReviewDaoImpl implements KakaoReviewDao {
     }
 
     @Override
-    public List<KakaoReview> getVisibleReviews() {
-        return kakaoReviewRepository.findByVisibleTrue();
+    public Page<KakaoReview> getVisibleReviews(Pageable pageable) {
+        return kakaoReviewRepository.findByVisibleTrue(pageable);
     }
 }

@@ -3,6 +3,10 @@ package com.withhelp.coomooz.controller;
 import com.withhelp.coomooz.data.dto.KakaoReviewDto;
 import com.withhelp.coomooz.service.KakaoReviewService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,14 +37,20 @@ public class KakaoReviewController {
     }
 
     @GetMapping
-    public ResponseEntity<List<KakaoReviewDto>> getAllReviews() {
-        List<KakaoReviewDto> reviews = kakaoReviewService.getVisibleReviews(); // visible이 true인 리뷰만 반환
+    public ResponseEntity<Page<KakaoReviewDto>> getAllReviews(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
+        Page<KakaoReviewDto> reviews = kakaoReviewService.getVisibleReviews(pageable);
         return new ResponseEntity<>(reviews, HttpStatus.OK);
     }
 
     @GetMapping("/admin/all")
-    public ResponseEntity<List<KakaoReviewDto>> getAllReviewsForAdmin() {
-        List<KakaoReviewDto> reviews = kakaoReviewService.getAllReviews(); // 모든 리뷰 반환 (관리자용)
+    public ResponseEntity<Page<KakaoReviewDto>> getAllReviewsForAdmin(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
+        Page<KakaoReviewDto> reviews = kakaoReviewService.getAllReviews(pageable);
         return new ResponseEntity<>(reviews, HttpStatus.OK);
     }
 

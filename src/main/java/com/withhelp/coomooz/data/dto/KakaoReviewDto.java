@@ -15,4 +15,5 @@ public class KakaoReviewDto {
     private LocalDateTime createdAt;
     private Float rating;
     private boolean visible;
+    private String photoUrl;
 }

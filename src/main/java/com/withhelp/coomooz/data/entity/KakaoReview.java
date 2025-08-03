@@ -32,11 +32,14 @@ public class KakaoReview {
     @Column(updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private Float rating;
 
     @Column(nullable = false)
     private boolean visible = false;
+
+    @Column
+    private String photoUrl;
 
     public KakaoReview() {
     }

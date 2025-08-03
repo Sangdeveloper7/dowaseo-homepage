@@ -66,6 +66,7 @@ public class SecurityConfig {
 
                 // Kakao Review Controller
                 .requestMatchers(HttpMethod.GET, "/api/kakao-reviews").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/kakao-reviews/admin/all").permitAll()
                 .requestMatchers("/api/kakao-reviews/**").hasRole("ADMIN")
 
                 // Notice Controller

@@ -29,6 +29,8 @@ public class QKakaoReview extends EntityPathBase<KakaoReview> {
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
+    public final StringPath photoUrl = createString("photoUrl");
+
     public final NumberPath<Float> rating = createNumber("rating", Float.class);
 
     public final BooleanPath visible = createBoolean("visible");

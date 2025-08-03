@@ -5,6 +5,8 @@ import com.withhelp.coomooz.data.dto.KakaoReviewDto;
 import com.withhelp.coomooz.data.entity.KakaoReview;
 import com.withhelp.coomooz.service.KakaoReviewService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -30,6 +32,7 @@ public class KakaoReviewServiceImpl implements KakaoReviewService {
         kakaoReview.setContent(kakaoReviewDto.getContent());
         kakaoReview.setRating(kakaoReviewDto.getRating());
         kakaoReview.setVisible(kakaoReviewDto.isVisible());
+        kakaoReview.setPhotoUrl(kakaoReviewDto.getPhotoUrl());
 
         KakaoReview savedReview = kakaoReviewDao.createReview(kakaoReview);
 
@@ -42,10 +45,8 @@ public class KakaoReviewServiceImpl implements KakaoReviewService {
     }
 
     @Override
-    public List<KakaoReviewDto> getAllReviews() {
-        return kakaoReviewDao.getAllReviews().stream()
-                .map(this::convertToDto)
-                .collect(Collectors.toList());
+    public Page<KakaoReviewDto> getAllReviews(Pageable pageable) {
+        return kakaoReviewDao.getAllReviews(pageable).map(this::convertToDto);
     }
 
     @Override
@@ -58,6 +59,7 @@ public class KakaoReviewServiceImpl implements KakaoReviewService {
             kakaoReview.setContent(kakaoReviewDto.getContent());
             kakaoReview.setRating(kakaoReviewDto.getRating());
             kakaoReview.setVisible(kakaoReviewDto.isVisible());
+            kakaoReview.setPhotoUrl(kakaoReviewDto.getPhotoUrl());
             KakaoReview updatedReview = kakaoReviewDao.updateReview(kakaoReview);
             return convertToDto(updatedReview);
         } else {
@@ -71,10 +73,8 @@ public class KakaoReviewServiceImpl implements KakaoReviewService {
     }
 
     @Override
-    public List<KakaoReviewDto> getVisibleReviews() {
-        return kakaoReviewDao.getVisibleReviews().stream()
-                .map(this::convertToDto)
-                .collect(Collectors.toList());
+    public Page<KakaoReviewDto> getVisibleReviews(Pageable pageable) {
+        return kakaoReviewDao.getVisibleReviews(pageable).map(this::convertToDto);
     }
 
     @Override
@@ -99,6 +99,7 @@ public class KakaoReviewServiceImpl implements KakaoReviewService {
         dto.setCreatedAt(kakaoReview.getCreatedAt());
         dto.setRating(kakaoReview.getRating());
         dto.setVisible(kakaoReview.isVisible());
+        dto.setPhotoUrl(kakaoReview.getPhotoUrl());
         return dto;
     }
 }
