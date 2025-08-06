@@ -10,7 +10,7 @@ public class WebConfig implements WebMvcConfigurer { // React 프론트앤드 �
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:3000") // Allow your React frontend to access
+                .allowedOrigins("https://dowaseo.com", "http://dowaseo.com") // Allow your React frontend to access
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);

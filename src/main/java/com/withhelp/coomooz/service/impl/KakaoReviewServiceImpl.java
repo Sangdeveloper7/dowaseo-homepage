@@ -99,7 +99,12 @@ public class KakaoReviewServiceImpl implements KakaoReviewService {
         dto.setCreatedAt(kakaoReview.getCreatedAt());
         dto.setRating(kakaoReview.getRating());
         dto.setVisible(kakaoReview.isVisible());
-        dto.setPhotoUrl(kakaoReview.getPhotoUrl());
+        if (kakaoReview.getPhotoUrl() != null && !kakaoReview.getPhotoUrl().isBlank()) {
+   		 String fileName = kakaoReview.getPhotoUrl().replace("kakao/", ""); // 기존 kakao/ 폴더 제거
+    	         dto.setPhotoUrl("/photos/" + fileName);
+	} else {
+    		dto.setPhotoUrl(null);
+	}
         return dto;
     }
 }

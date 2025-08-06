@@ -50,7 +50,9 @@ public class SecurityConfig {
 
                 // Main Controller
                 .requestMatchers(HttpMethod.GET, "/api/main/latest").permitAll()
-                .requestMatchers("/api/main/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/main/latest").permitAll()
+		.requestMatchers("/api/main/**").hasRole("ADMIN")
+                 	
 
                 // Announce Controller
                 .requestMatchers(HttpMethod.GET, "/api/announces/latest").permitAll()
