@@ -20,6 +20,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import java.util.List;
+
+
 
 @Configuration
 @EnableWebSecurity
@@ -35,17 +41,35 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
+    // 시큐리티 땜에 추가하는ㄴ 부분 CORS CORS 서     시큐리티 땜에 추가하는ㄴ 부분 CORS 서     시큐리티 땜에 추가하는ㄴ 부분 CORS 설설정 
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+    	CorsConfiguration configuration = new CorsConfiguration();
+    	configuration.setAllowedOrigins(List.of("https://dowaseo.com", "https://www.dowaseo.com"));
+    	configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+    	configuration.setAllowedHeaders(List.of("*"));
+    	configuration.setAllowCredentials(true);
+
+    	UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+    	source.registerCorsConfiguration("/**", configuration);
+    	return source;
+    }
+
+
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .securityMatcher("/**") // 모든 요청을 이 필터 체인에서 처리하도록 명시
             .csrf(csrf -> csrf.disable())
+	    .cors(cors -> cors.configurationSource(corsConfigurationSource())) // ✅ CORS 설정 적용
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 세션 사용 안함
             .authorizeHttpRequests(authorize -> authorize
                 // 프론트엔드 정적 리소스 및 공지사항 관련 API 허용
                 .requestMatchers("/", "/index.html", "/static/**", "/logo*.png", "/favicon.ico", "/manifest.json", "/robots.txt", "/access-denied").permitAll()
 
                 // User Controller (Admin related) - 모두 권한 필요 없음
+		.requestMatchers("/api/v1/admin/sign-in").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/admin/sign-up", "/api/v1/admin/sign-in", "/api/v1/admin/reset-password").permitAll()
 
                 // Main Controller
@@ -97,8 +121,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/background-images/**").hasRole("ADMIN")
 
                 // Admin UI 경로
-                .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/admin/login").permitAll()
+		.requestMatchers("/admin/**").hasRole("ADMIN")
 
                 // Swagger 및 기타 정적 리소스 허용
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/webjars/**").permitAll()
